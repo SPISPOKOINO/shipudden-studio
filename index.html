@@ -193,9 +193,11 @@ body:not(.gl) #static{padding-top:62px}
 .m-main,.m-alt{display:block;width:100%;margin-top:9px;padding:13px;border-radius:9px;text-align:center;text-decoration:none;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .m-main{background:#ececf0;color:#0b0b0d;border:1px solid #ececf0}
 .m-main:disabled{opacity:.6;cursor:default}
-.m-main:hover{background:#36d67e;border-color:#36d67e}
+.m-main:hover{background:#d8d8de;border-color:#d8d8de}
+.m-main:active{background:#bcbcc4;border-color:#bcbcc4}
 .m-alt{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.2)}
 .m-alt:hover{border-color:#b9abff}
+.m-alt:active{background:rgba(255,255,255,.12)}
 .m-back,.m-x{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font:500 13px Inter,system-ui,sans-serif}
 .m-back{margin-top:14px}
 .m-x{position:absolute;top:16px;right:18px;font-size:26px;line-height:1}
@@ -221,7 +223,8 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
 .s-hero p{margin-top:26px;max-width:520px;color:rgba(255,255,255,.55);line-height:1.5}
 .s-btns{margin-top:30px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .s-pill{display:inline-block;background:#ececf0;color:#0b0b0d;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:500;font-size:14px;transition:background .2s}
-.s-pill:hover{background:#36d67e}
+.s-pill:hover{background:#d8d8de}
+.s-pill:active{background:#bcbcc4}
 .s-link{color:#fff;text-decoration:none;font-weight:500;font-size:14px}
 .s-link:hover{text-decoration:underline}
 .s-foot{display:flex;justify-content:space-between;margin-top:64px;font-size:11px;color:rgba(255,255,255,.34)}
@@ -244,7 +247,8 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
 .s-card.hot li:before{background:#36d67e}
 .s-card .s-pill{display:block;text-align:center}
 .s-card:not(.hot) .s-pill{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
-.s-card:not(.hot) .s-pill:hover{background:#36d67e;color:#04130a;border-color:#36d67e}
+.s-card:not(.hot) .s-pill:hover{background:rgba(255,255,255,.14)}
+.s-card:not(.hot) .s-pill:active{background:rgba(255,255,255,.08)}
 .s-badge{float:right;background:#b9abff;color:#120e24;font-size:10px;font-weight:600;letter-spacing:.14em;padding:4px 9px;border-radius:99px}
 @media (max-width:720px){.s-about{grid-template-columns:1fr}.s-nav nav{display:none}.s-nav{justify-content:space-between}}
 </style>
@@ -605,9 +609,10 @@ async function main () {
       }
       case 'pill': {
         rr(ctx, it.x, it.y, it.wd, it.h, it.r);
-        const bg = hov && it.bgH ? it.bgH : it.bg;
+        const down = it.id && st[it.id + ':down'];
+        const bg = down && it.bgP ? it.bgP : hov && it.bgH ? it.bgH : it.bg;
         if (bg) { ctx.fillStyle = bg; ctx.fill(); }
-        if (it.stroke && !(hov && it.bgH)) { ctx.strokeStyle = it.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+        if (it.stroke) { ctx.strokeStyle = it.stroke; ctx.lineWidth = 1; ctx.stroke(); }
         setFont(ctx, it); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = hov && it.colH ? it.colH : it.col;
         ctx.fillText(it.text, it.x + it.wd / 2 + (it.ls || 0) / 2, it.y + it.h / 2 + it.size * 0.36);
@@ -697,6 +702,11 @@ async function main () {
         const on = v => () => { if (!!st[it.id] !== v) { st[it.id] = v; repaint(); } };
         e.addEventListener('pointerenter', on(true)); e.addEventListener('pointerleave', on(false));
         e.addEventListener('focus', on(true)); e.addEventListener('blur', on(false));
+        let timer = 0; // затемнение, пока кнопка нажата
+        const press = v => { st[it.id + ':down'] = v; repaint(); };
+        e.addEventListener('pointerdown', () => { clearTimeout(timer); press(true); });
+        const release = () => { if (st[it.id + ':down']) timer = setTimeout(() => press(false), 160); };
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => e.addEventListener(n, release));
       }
       el.appendChild(e);
     }
@@ -986,7 +996,7 @@ async function main () {
     const bs = Math.max(14 * s, 12.5), bh = Math.max(40 * s, 34);
     const pw = Math.max(116 * s, tw(H_.cta, bs, 500) + Math.max(40 * s, 28));
     it.push({ k: 'pill', id: 'pill', act: 'mail', text: H_.cta, x: padX, y, wd: pw, h: bh, r: 6, size: bs, w: 500,
-      bg: 'rgba(236,236,240,.95)', bgH: '#36d67e', col: '#0b0b0d', colH: '#04130a' });
+      bg: 'rgba(236,236,240,.95)', bgH: '#d8d8de', bgP: '#bcbcc4', col: '#0b0b0d' });
     if (bw <= 920) { // на узком экране верхнего меню нет, поэтому разделы здесь
       let mx_ = padX, my_ = y + bh + 36;
       CFG.nav.forEach((n, i) => {
@@ -1066,7 +1076,7 @@ async function main () {
     const bh = 40 * f, by = h - pad * 0.85 - bh;
     it.push({ k: 'pill', id: 'btn', act: 'mail', arg: CFG.request + ': ' + c.name + ' (' + c.price + ')', text: c.btn, x: pad, y: by, wd: inner, h: bh, r: 8 * f, size: 14 * f, w: 500,
       bg: hot ? 'rgba(236,236,240,.95)' : 'rgba(255,255,255,.04)', stroke: hot ? null : 'rgba(255,255,255,.22)',
-      bgH: '#36d67e', col: hot ? '#0b0b0d' : '#fff', colH: '#04130a' });
+      bgH: hot ? '#d8d8de' : 'rgba(255,255,255,.14)', bgP: hot ? '#bcbcc4' : 'rgba(255,255,255,.08)', col: hot ? '#0b0b0d' : '#fff' });
     return { it, ok: priceFits && y + 10 * f < by };
   }
   function fit (fn, f0, ...args) {
@@ -1203,7 +1213,7 @@ async function main () {
     }
     const bs = 14 * f, bh = 42 * f, by = h - pad - bh, bw = tw(A.cta, bs, 500) + 40 * f;
     it.push({ k: 'pill', id: 'cta', act: 'mail', text: A.cta, x: pad, y: by, wd: bw, h: bh, r: 7 * f, size: bs, w: 500,
-      bg: 'rgba(236,236,240,.95)', bgH: '#36d67e', col: '#0b0b0d', colH: '#04130a' });
+      bg: 'rgba(236,236,240,.95)', bgH: '#d8d8de', bgP: '#bcbcc4', col: '#0b0b0d' });
     return { it, ok: cy + chH + 22 * f < by };
   }
   function photoItems (w, h) {
