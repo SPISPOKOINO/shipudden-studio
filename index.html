@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIPUDDEN STUDIO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   ✏️  ВЕСЬ ТЕКСТ И ЦЕНЫ МЕНЯЮТСЯ ЗДЕСЬ  (ru - русский, cs - чешский, en - английский)
+   ===================================================================== */
+window.CONFIG = {
+  brand: 'SHIPUDDEN STUDIO',
+  email: 'shiposha1298@gmail.com',                  // почта для заявок
+  // 🔑 Ключ с web3forms.com: вставьте между кавычками, и заявки будут уходить прямо с сайта на почту.
+  //    Пока пусто, клиент отправляет письмо сам (Gmail / почта).
+  web3formsKey: '',
+  instagram: 'https://instagram.com/vlad_shippuden', // ваш Instagram
+  defaultLang: 'ru',
+
+  i18n: {
+    /* ---------------------------- РУССКИЙ ---------------------------- */
+    ru: {
+      nav: [ {text:'Обо мне',go:'about'}, {text:'Прайс',go:'pricing'}, {text:'Условия',go:'terms'}, {text:'Instagram',go:'insta'} ],
+      navRight: 'Отправить заявку', navRightShort: 'Заявка',
+      hero: { eyebrow:'ВИДЕОГРАФ · ПРАГА', title:['Заказать','видео'],
+        sub:'Снимаю Reels и кино-ролики про авто в Праге. Съёмка, монтаж, цвет и звук под ключ.',
+        cta:'Подать заявку', link:'Обо мне →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Авто · Reels · Прага' },
+      about: { eyebrow:'ОБО МНЕ', title:['Снимаю авто,','которые цепляют.'],
+        text:'Я видеограф из Праги, автор SHIPUDDEN STUDIO. Снимаю Reels и кино-ролики про автомобили: сам снимаю, монтирую в Premiere Pro и After Effects, крашу в DaVinci.',
+        shootTitle:'ЧТО Я СНИМАЮ', shoot:['Автомобили','Reels','Кино-ролики','Монтаж','Цветокоррекция'],
+        caption:'SHIPUDDEN STUDIO', cta:'Отправить заявку', insta:'Instagram ↗', link:'Прайс →' },
+      pricing: { title:'Прайс', sub:'Пакеты на съёмку авто. Прага.', toTerms:'Условия →', noteLink:'Отправить заявку →', instaLink:'Instagram ↗', badge:'ПОПУЛЯРНО',
+        cards: [
+          { name:'Basic', desc:'Быстрый Reels для вашего авто', price:'2 500 Kč', unit:'за пакет', btn:'Выбрать', rows:[
+            ['Что снимаем','1 авто'], ['Съёмка','до 1 часа'], ['Результат','1 Reels, 15–30 сек'], ['Монтаж','Premiere Pro, музыка'], ['Цвет','Базовая коррекция'], ['Правки','1 правка'], ['Срок','3–4 дня'] ] },
+          { name:'Standard', desc:'Reels и короткий ролик', price:'4 500 Kč', unit:'за пакет', btn:'Выбрать', hot:true, rows:[
+            ['Что снимаем','1 авто'], ['Съёмка','до 2 часов'], ['Результат','1 Reels 30–45 сек + 1 короткий ролик'], ['Монтаж','Premiere Pro + After Effects: титры, переходы, ускорения'], ['Цвет','Цветокоррекция в DaVinci'], ['Правки','2 правки'], ['Срок','4–5 дней'] ] },
+          { name:'Premium', desc:'Кино-ролик и Reels из материала', price:'7 500 Kč', unit:'за пакет', btn:'Выбрать', rows:[
+            ['Что снимаем','1–2 авто'], ['Съёмка','до 3–4 часов'], ['Результат','1 кино-ролик 60–90 сек + 2 Reels из материала'], ['Монтаж','Premiere Pro + After Effects + звуковой дизайн'], ['Цвет','Цветокоррекция в DaVinci, свой стиль'], ['Правки','2 правки'], ['Срок','5–7 дней'] ] }
+        ] },
+      terms: { title:'Условия', sub:'Дополнительные услуги и правила', toPricing:'← Прайс',
+        extrasTitle:'ДОПОЛНИТЕЛЬНО',
+        extras:[ ['Ещё один авто','','+1 500 Kč'], ['Ещё один Reels','из того же материала','+1 000 Kč'], ['Срочно','готово за 24–48 часов','+30%'], ['Дополнительная правка','','+500 Kč'], ['Коммерческое использование','реклама, автосалон, бизнес','+50%'], ['Выезд за пределы Праги','','по договорённости'] ],
+        rulesTitle:'ПРАВИЛА',
+        rules:[ ['Предоплата','30–50% бронирует дату, остальное после сдачи'], ['Свет','Естественный свет: лучше закат или облачная погода'], ['Правки','Входят цвет, музыка, порядок кадров. Новая идея или пересъёмка оплачивается отдельно'] ] },
+      back:'← Назад', mailLabel:'Почта', mailSubject:'Заявка с сайта', request:'Заявка',
+      mailBody:'Здравствуйте!\n\nХочу заказать съёмку.\n\nАвто: \nДата и место: \nПакет: \nКак со мной связаться: \n'
+    },
+
+    /* ---------------------------- ČEŠTINA ---------------------------- */
+    cs: {
+      nav: [ {text:'O mně',go:'about'}, {text:'Ceník',go:'pricing'}, {text:'Podmínky',go:'terms'}, {text:'Instagram',go:'insta'} ],
+      navRight: 'Odeslat poptávku', navRightShort: 'Poptávka',
+      hero: { eyebrow:'VIDEOGRAF · PRAHA', title:['Objednat','video'],
+        sub:'Točím Reels a filmová videa o autech v Praze. Natáčení, střih, barvy a zvuk na klíč.',
+        cta:'Podat poptávku', link:'O mně →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Auta · Reels · Praha' },
+      about: { eyebrow:'O MNĚ', title:['Točím auta,','která zaujmou.'],
+        text:'Jsem videograf z Prahy a autor SHIPUDDEN STUDIO. Točím Reels a filmová videa o autech: sám natáčím, stříhám v Premiere Pro a After Effects, barvím v DaVinci.',
+        shootTitle:'CO TOČÍM', shoot:['Auta','Reels','Filmová videa','Střih','Barevné korekce'],
+        caption:'SHIPUDDEN STUDIO', cta:'Odeslat poptávku', insta:'Instagram ↗', link:'Ceník →' },
+      pricing: { title:'Ceník', sub:'Balíčky na natáčení aut. Praha.', toTerms:'Podmínky →', noteLink:'Odeslat poptávku →', instaLink:'Instagram ↗', badge:'OBLÍBENÉ',
+        cards: [
+          { name:'Basic', desc:'Rychlý Reels pro vaše auto', price:'2 500 Kč', unit:'za balíček', btn:'Vybrat', rows:[
+            ['Co točíme','1 auto'], ['Natáčení','do 1 hodiny'], ['Výsledek','1 Reels, 15–30 s'], ['Střih','Premiere Pro, hudba'], ['Barvy','Základní korekce'], ['Úpravy','1 úprava'], ['Termín','3–4 dny'] ] },
+          { name:'Standard', desc:'Reels a krátké video', price:'4 500 Kč', unit:'za balíček', btn:'Vybrat', hot:true, rows:[
+            ['Co točíme','1 auto'], ['Natáčení','do 2 hodin'], ['Výsledek','1 Reels 30–45 s + 1 krátké video'], ['Střih','Premiere Pro + After Effects: titulky, přechody, zrychlení'], ['Barvy','Barevná korekce v DaVinci'], ['Úpravy','2 úpravy'], ['Termín','4–5 dní'] ] },
+          { name:'Premium', desc:'Filmové video a Reels z materiálu', price:'7 500 Kč', unit:'za balíček', btn:'Vybrat', rows:[
+            ['Co točíme','1–2 auta'], ['Natáčení','do 3–4 hodin'], ['Výsledek','1 filmové video 60–90 s + 2 Reels z materiálu'], ['Střih','Premiere Pro + After Effects + zvukový design'], ['Barvy','Korekce v DaVinci, vlastní styl'], ['Úpravy','2 úpravy'], ['Termín','5–7 dní'] ] }
+        ] },
+      terms: { title:'Podmínky', sub:'Doplňkové služby a pravidla', toPricing:'← Ceník',
+        extrasTitle:'PŘÍPLATKY',
+        extras:[ ['Další auto','','+1 500 Kč'], ['Další Reels','ze stejného materiálu','+1 000 Kč'], ['Expres','hotovo za 24–48 hodin','+30%'], ['Úprava navíc','','+500 Kč'], ['Komerční využití','reklama, autosalon, firma','+50%'], ['Natáčení mimo Prahu','','dle domluvy'] ],
+        rulesTitle:'PRAVIDLA',
+        rules:[ ['Záloha','30–50 % rezervuje termín, zbytek po předání'], ['Světlo','Přirozené světlo: nejlepší je západ slunce nebo oblačno'], ['Úpravy','Zahrnují barvy, hudbu a pořadí záběrů. Nový nápad nebo přetáčení se platí zvlášť'] ] },
+      back:'← Zpět', mailLabel:'E-mail', mailSubject:'Poptávka z webu', request:'Poptávka',
+      mailBody:'Dobrý den,\n\nchci si objednat natáčení.\n\nAuto: \nDatum a místo: \nBalíček: \nKontakt na mě: \n'
+    },
+
+    /* ---------------------------- ENGLISH ---------------------------- */
+    en: {
+      nav: [ {text:'About',go:'about'}, {text:'Pricing',go:'pricing'}, {text:'Terms',go:'terms'}, {text:'Instagram',go:'insta'} ],
+      navRight: 'Send a request', navRightShort: 'Request',
+      hero: { eyebrow:'VIDEOGRAPHER · PRAGUE', title:['Order a','video'],
+        sub:'I shoot car Reels and cinematic videos in Prague. Filming, editing, color and sound, all in one.',
+        cta:'Send a request', link:'About →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Cars · Reels · Prague' },
+      about: { eyebrow:'ABOUT ME', title:['I shoot cars','that grab you.'],
+        text:'I am a videographer from Prague and the author of SHIPUDDEN STUDIO. I make car Reels and cinematic videos: I film them, edit in Premiere Pro and After Effects, and grade in DaVinci.',
+        shootTitle:'WHAT I SHOOT', shoot:['Cars','Reels','Cinematic videos','Editing','Color grading'],
+        caption:'SHIPUDDEN STUDIO', cta:'Send a request', insta:'Instagram ↗', link:'Pricing →' },
+      pricing: { title:'Pricing', sub:'Car video packages. Prague.', toTerms:'Terms →', noteLink:'Send a request →', instaLink:'Instagram ↗', badge:'POPULAR',
+        cards: [
+          { name:'Basic', desc:'A quick Reel for your car', price:'2 500 Kč', unit:'per package', btn:'Choose', rows:[
+            ['Subject','1 car'], ['Shoot','up to 1 hour'], ['Result','1 Reel, 15–30 sec'], ['Editing','Premiere Pro, music'], ['Color','Basic correction'], ['Revisions','1 revision'], ['Delivery','3–4 days'] ] },
+          { name:'Standard', desc:'A Reel and a short video', price:'4 500 Kč', unit:'per package', btn:'Choose', hot:true, rows:[
+            ['Subject','1 car'], ['Shoot','up to 2 hours'], ['Result','1 Reel 30–45 sec + 1 short video'], ['Editing','Premiere Pro + After Effects: titles, transitions, speed ramps'], ['Color','Color grading in DaVinci'], ['Revisions','2 revisions'], ['Delivery','4–5 days'] ] },
+          { name:'Premium', desc:'Cinematic video and Reels from the footage', price:'7 500 Kč', unit:'per package', btn:'Choose', rows:[
+            ['Subject','1–2 cars'], ['Shoot','up to 3–4 hours'], ['Result','1 cinematic video 60–90 sec + 2 Reels from the footage'], ['Editing','Premiere Pro + After Effects + sound design'], ['Color','DaVinci grading, custom look'], ['Revisions','2 revisions'], ['Delivery','5–7 days'] ] }
+        ] },
+      terms: { title:'Terms', sub:'Extra services and rules', toPricing:'← Pricing',
+        extrasTitle:'EXTRAS',
+        extras:[ ['One more car','','+1 500 Kč'], ['One more Reel','from the same footage','+1 000 Kč'], ['Rush order','ready in 24–48 hours','+30%'], ['Extra revision','','+500 Kč'], ['Commercial use','ads, car dealer, business','+50%'], ['Outside Prague','','by agreement'] ],
+        rulesTitle:'RULES',
+        rules:[ ['Deposit','30–50% books the date, the rest after delivery'], ['Light','Natural light: sunset or cloudy weather works best'], ['Revisions','Color, music and shot order are included. A new idea or a reshoot is paid separately'] ] },
+      back:'← Back', mailLabel:'Email', mailSubject:'Request from the website', request:'Request',
+      mailBody:'Hello!\n\nI would like to book a shoot.\n\nCar: \nDate and place: \nPackage: \nHow to reach me: \n'
+    }
+  }
+};
+(function () {
+  var C = window.CONFIG, saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  window.applyLang = function (code) {
+    if (!C.i18n[code]) code = C.defaultLang;
+    C.lang = code; Object.assign(C, C.i18n[code]);
+    document.documentElement.lang = code;
+    try { localStorage.setItem('lang', code); } catch (e) {}
+  };
+  var q = /[?&]lang=(ru|cs|en)/.exec(location.search);
+  window.applyLang(q ? q[1] : (saved || C.defaultLang));
+})();
+</script>
+<script src="photo.js"></script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+} }
+</script>
+
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#050507;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body.gl{overflow:hidden;height:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+body:not(.gl) #gl, body:not(.gl) #ui{display:none}
+body.gl #static{display:none}
+body.boot #static{visibility:hidden}
+
+/* прозрачный слой текста поверх стекла */
+.layer{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;visibility:hidden}
+.layer>*{position:absolute;white-space:pre;color:transparent;line-height:1;pointer-events:auto;
+  font-family:Inter,system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+.layer>a{cursor:pointer;text-decoration:none;outline:none}
+.layer>a.hit{display:flex;align-items:center;justify-content:center;border-radius:8px}
+.layer>a:focus-visible{outline:1px solid rgba(185,171,255,.7);outline-offset:4px;border-radius:6px}
+.layer>*::selection{background:rgba(64,132,255,.45);color:transparent}
+
+#backBtn{position:absolute;background:none;border:0;color:transparent;font-family:Inter,sans-serif;font-weight:500;
+  cursor:pointer;pointer-events:none;outline:none}
+#backBtn.on{pointer-events:auto}
+
+.vhead{position:absolute;left:50%;transform:translateX(-50%);text-align:center;opacity:0;
+  transition:opacity .4s ease;pointer-events:none;width:min(92vw,680px)}
+.vhead.on{opacity:1;pointer-events:auto}
+#pHead{transform:translate(-50%,-100%)}
+#pHead h2{font-weight:600;font-size:clamp(28px,2.6vw,48px);letter-spacing:-.035em;line-height:1.05;
+  background:linear-gradient(#e6e6ea,#b4b4bc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#pHead p{margin-top:.75em;color:rgba(255,255,255,.58);font-size:clamp(13px,.95vw,16px);line-height:1.5}
+#pHead h2{padding-bottom:.1em;margin-bottom:-.1em;line-height:1.12!important}
+#pNote{font-size:clamp(12px,.85vw,14px);color:rgba(255,255,255,.45)}
+#pNote a{color:rgba(255,255,255,.92);text-decoration:none;margin-left:.35em;cursor:pointer;transition:color .2s}
+#pNote a:hover{color:#b9abff}
+
+#lang{position:fixed;top:12px;right:max(16px,5.5%);z-index:20;display:flex;gap:2px;padding:3px;border-radius:99px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+#lang button,#tabs button{border:0;background:transparent;color:rgba(255,255,255,.6);font:500 12px Inter,system-ui,sans-serif;letter-spacing:.06em;border-radius:99px;padding:6px 12px;cursor:pointer}
+#lang button[aria-pressed="true"],#tabs button[aria-pressed="true"]{background:rgba(236,236,240,.95);color:#0b0b0d}
+#tabs{top:162px;display:flex;justify-content:center;gap:6px;width:auto;white-space:nowrap}
+#tabs button{border:1px solid rgba(255,255,255,.18);font-size:13px}
+#pNote a{margin-left:1em!important;display:inline-block}
+.s-sub{margin-top:10px;color:rgba(255,255,255,.55);font-size:14px;line-height:1.6}
+.s-at h2{font-weight:500;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em;line-height:1}
+.s-card li small,.s-row small{display:block;font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.45);line-height:1.6}
+.s-card li{line-height:1.5!important;margin-bottom:8px}
+.s-row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:15px}
+.s-row b{color:#b9abff;font-weight:600;text-align:right}
+body:not(.gl) #static{padding-top:62px}
+#modal{position:fixed;inset:0;z-index:30;display:flex;padding:16px;overflow:auto;background:rgba(3,3,5,.62);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+#modal[hidden]{display:none}
+.m-box{position:relative;margin:auto;width:min(440px,100%);padding:28px;border-radius:20px;background:linear-gradient(155deg,rgba(40,40,48,.92),rgba(18,18,22,.94));
+  border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px #000}
+.m-box h3{font-size:24px;font-weight:600;letter-spacing:-.025em;margin:0 36px 16px 0}
+.m-box p{color:rgba(255,255,255,.65);font-size:14px;line-height:1.55}
+.m-box label{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:11px}
+.m-box input,.m-box select,.m-box textarea{display:block;width:100%;margin-top:5px;padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.34);color:#fff;font:400 15px Inter,system-ui,sans-serif;outline:none;resize:vertical}
+.m-box input:focus,.m-box select:focus,.m-box textarea:focus{border-color:#b9abff}
+.m-box option{background:#17171b}
+.m-box pre{margin:14px 0;padding:12px;border-radius:9px;background:rgba(0,0,0,.34);font:400 13px/1.6 Inter,system-ui,sans-serif;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow:auto;user-select:text}
+.m-main,.m-alt{display:block;width:100%;margin-top:9px;padding:13px;border-radius:9px;text-align:center;text-decoration:none;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.m-main{background:#ececf0;color:#0b0b0d;border:1px solid #ececf0}
+.m-main:disabled{opacity:.6;cursor:default}
+.m-main:hover{background:#36d67e;border-color:#36d67e}
+.m-alt{background:rgba(255,255,255,.04);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.m-alt:hover{border-color:#b9abff}
+.m-back,.m-x{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font:500 13px Inter,system-ui,sans-serif}
+.m-back{margin-top:14px}
+.m-x{position:absolute;top:16px;right:18px;font-size:26px;line-height:1}
+/* ---------- статичная версия (без WebGL / reduced motion) ---------- */
+#static{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
+body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:.14;filter:blur(90px);
+  background:radial-gradient(30% 35% at 20% 30%,#ff5a7a,transparent 70%),radial-gradient(30% 35% at 75% 25%,#5a8cff,transparent 70%),
+  radial-gradient(30% 35% at 60% 75%,#3dffb0,transparent 70%),radial-gradient(28% 30% at 30% 80%,#ffc65a,transparent 70%),
+  radial-gradient(25% 30% at 85% 70%,#b45aff,transparent 70%)}
+.g{background:rgba(26,26,32,.55);-webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%);border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 30px 60px -30px #000}
+.s-nav{display:flex;align-items:center;gap:24px;padding:18px 24px}
+.s-brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;font-size:14px}
+.s-brand i{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);display:block;flex:none}
+.s-brand i img{width:100%;height:100%;border-radius:50%;border:2px solid #0b0b0e;object-fit:cover;object-position:50% 22%;display:block}
+.s-nav nav{display:flex;gap:28px;margin:0 auto}
+.s-nav a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;font-weight:500}
+.s-nav a:hover{color:#fff}
+.s-hero{margin-top:14px;padding:72px 6% 40px}
+.s-eb{font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.38);font-weight:500}
+.s-hero h1{margin-top:20px;font-weight:500;font-size:clamp(48px,8vw,120px);letter-spacing:-.045em;line-height:.97;
+  background:linear-gradient(#dcdce0,#bdbdc3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-hero p{margin-top:26px;max-width:520px;color:rgba(255,255,255,.55);line-height:1.5}
+.s-btns{margin-top:30px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.s-pill{display:inline-block;background:#ececf0;color:#0b0b0d;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:500;font-size:14px;transition:background .2s}
+.s-pill:hover{background:#36d67e}
+.s-link{color:#fff;text-decoration:none;font-weight:500;font-size:14px}
+.s-link:hover{text-decoration:underline}
+.s-foot{display:flex;justify-content:space-between;margin-top:64px;font-size:11px;color:rgba(255,255,255,.34)}
+.s-sec{margin-top:14px;padding:40px 6%}
+.s-sec h2{font-weight:600;font-size:clamp(28px,3vw,44px);letter-spacing:-.035em}
+.s-about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:14px}
+.s-about img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.s-ph{padding:10px}
+.s-at{padding:40px}
+.s-at p{margin-top:18px;color:rgba(255,255,255,.62);line-height:1.6}
+.s-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.s-chips span{border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 13px;font-size:13px;color:rgba(255,255,255,.82)}
+.s-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.s-card{padding:30px}
+.s-card .pr{font-size:42px;font-weight:500;letter-spacing:-.04em;margin-top:14px}
+.s-card .un{color:rgba(255,255,255,.5);font-size:13px;margin-top:6px}
+.s-card ul{list-style:none;margin:18px 0 26px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+.s-card li{color:rgba(255,255,255,.74);font-size:14px;line-height:2}
+.s-card li:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#b9abff;margin-right:11px;vertical-align:middle}
+.s-card.hot li:before{background:#36d67e}
+.s-card .s-pill{display:block;text-align:center}
+.s-card:not(.hot) .s-pill{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.s-card:not(.hot) .s-pill:hover{background:#36d67e;color:#04130a;border-color:#36d67e}
+.s-badge{float:right;background:#b9abff;color:#120e24;font-size:10px;font-weight:600;letter-spacing:.14em;padding:4px 9px;border-radius:99px}
+@media (max-width:720px){.s-about{grid-template-columns:1fr}.s-nav nav{display:none}.s-nav{justify-content:space-between}}
+</style>
+</head>
+<body class="boot">
+
+<canvas id="gl"></canvas>
+<div id="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="cs">CZ</button><button data-l="en">EN</button></div>
+<div id="ui">
+  <div id="heroLayer" class="layer"></div>
+  <div id="plates"></div>
+  <div id="pHead" class="vhead"><h2></h2><p></p></div>
+  <div id="pNote" class="vhead"><span></span><a></a><a></a><a></a></div>
+  <div id="tabs" class="vhead"></div>
+  <button id="backBtn" aria-label="Назад"></button>
+</div>
+<div id="static"></div>
+
+<script>
+(function () {
+  var C = window.CONFIG;
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function mail(subj){return esc('mailto:'+C.email+'?subject='+encodeURIComponent(subj||C.mailSubject+' '+C.brand)+'&body='+encodeURIComponent(C.mailBody));}
+  window.renderStatic = function () {
+    var IG = esc(C.instagram) + '" target="_blank" rel="noopener';
+    function href(go){return go==='insta'?IG:'#s-'+go;}
+    var H = C.hero, A = C.about, P = C.pricing, T = C.terms, h = '';
+    h += '<header class="g s-nav"><div class="s-brand">'+(window.PHOTO_SRC?'<i><img alt="" src="'+window.PHOTO_SRC+'"></i>':'')+esc(C.brand)+'</div><nav>';
+    C.nav.forEach(function(n){h+='<a href="'+href(n.go)+'">'+esc(n.text)+'</a>';});
+    h += '</nav><a class="s-pill" href="'+mail()+'">'+esc(C.navRight)+'</a></header>';
+    h += '<section class="g s-hero"><div class="s-eb">'+esc(H.eyebrow)+'</div><h1>'+H.title.map(esc).join('<br>')+'</h1><p>'+esc(H.sub)+'</p>';
+    h += '<div class="s-btns"><a class="s-pill" href="'+mail()+'">'+esc(H.cta)+'</a></div>';
+    h += '<div class="s-foot"><span>'+esc(H.footL)+'</span><span>'+esc(H.footR)+'</span></div></section>';
+    h += '<div class="s-about" id="s-about"><div class="g s-ph">'+(window.PHOTO_SRC?'<img alt="" src="'+window.PHOTO_SRC+'">':'')+'</div>';
+    h += '<div class="g s-at"><div class="s-eb">'+esc(A.eyebrow)+'</div><h2 style="margin-top:16px">'+A.title.map(esc).join('<br>')+'</h2><p>'+esc(A.text)+'</p>';
+    h += '<div class="s-eb" style="margin-top:30px">'+esc(A.shootTitle)+'</div><div class="s-chips">'+A.shoot.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>';
+    h += '<div class="s-btns"><a class="s-pill" href="'+mail()+'">'+esc(A.cta)+'</a><a class="s-link" href="'+IG+'">'+esc(A.insta)+'</a></div></div></div>';
+    h += '<section class="g s-sec" id="s-pricing"><h2>'+esc(P.title)+'</h2><p class="s-sub">'+esc(P.sub)+'</p></section><div class="s-cards">';
+    P.cards.forEach(function(c){
+      h += '<div class="g s-card'+(c.hot?' hot':'')+'">'+(c.hot?'<span class="s-badge">'+esc(P.badge)+'</span>':'');
+      h += '<div style="font-size:26px;font-weight:600">'+esc(c.name)+'</div><div class="un">'+esc(c.desc)+'</div><div class="pr">'+esc(c.price)+'</div><div class="un">'+esc(c.unit)+'</div><ul>';
+      c.rows.forEach(function(r){h+='<li><small>'+esc(r[0])+'</small>'+esc(r[1])+'</li>';});
+      h += '</ul><a class="s-pill" href="'+mail(C.request+': '+c.name+' ('+c.price+')')+'">'+esc(c.btn)+'</a></div>';
+    });
+    h += '</div><section class="g s-sec" id="s-terms"><h2>'+esc(T.title)+'</h2><p class="s-sub">'+esc(T.sub)+'</p><div class="s-eb" style="margin-top:28px">'+esc(T.extrasTitle)+'</div>';
+    T.extras.forEach(function(x){h+='<div class="s-row"><span>'+esc(x[0])+(x[1]?'<small>'+esc(x[1])+'</small>':'')+'</span><b>'+esc(x[2])+'</b></div>';});
+    h += '<div class="s-eb" style="margin-top:28px">'+esc(T.rulesTitle)+'</div>';
+    T.rules.forEach(function(x){h+='<div class="s-row"><span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span></div>';});
+    h += '</section><p class="s-sub" style="text-align:center;margin-top:22px">'+esc(C.mailLabel)+': '+esc(C.email)+' &nbsp; <a class="s-link" href="'+mail()+'">'+esc(P.noteLink)+'</a> &nbsp; <a class="s-link" href="'+IG+'">'+esc(P.instaLink)+'</a></p>';
+    document.getElementById('static').innerHTML = h;
+  };
+  window.renderStatic();
+
+  function markLang(){ document.querySelectorAll('#lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.l === C.lang ? 'true' : 'false'); }); }
+  document.querySelectorAll('#lang button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.dataset.l === C.lang) return;
+      window.applyLang(b.dataset.l); markLang(); window.renderStatic();
+      if (window.rebuildGL) window.rebuildGL();
+    });
+  });
+  markLang();
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = false;
+  try { var cv = document.createElement('canvas'); gl = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
+  var im = (window.HTMLScriptElement && HTMLScriptElement.supports) ? HTMLScriptElement.supports('importmap') : true;
+  window.__useGL = !reduce && gl && im;
+  if (!window.__useGL) document.body.classList.remove('boot');
+  else setTimeout(function () { if (!window.__glStarted) document.body.classList.remove('boot'); }, 4500);
+})();
+</script>
+
+<div id="modal" hidden><div class="m-box" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div></div>
+<script>
+/* ---------- форма заявки ---------- */
+(function () {
+  var C = window.CONFIG, modal = document.getElementById('modal'), box = modal.firstElementChild;
+  var TXT = {
+    ru: { title:'Подать заявку', name:'Ваше имя', contact:'Телефон, email или Instagram', pack:'Пакет', any:'Пока не знаю', car:'Какое авто', when:'Дата и место', msg:'Комментарий',
+          next:'Далее →', ready:'Заявка готова', hint:'Остался один шаг: откройте письмо и нажмите «Отправить».', gmail:'Открыть в Gmail', app:'Открыть в почте', copy:'Скопировать текст', copied:'Скопировано', fail:'Выделите текст и скопируйте', to:'Кому', back:'← Изменить', close:'Закрыть' },
+    cs: { title:'Podat poptávku', name:'Vaše jméno', contact:'Telefon, e-mail nebo Instagram', pack:'Balíček', any:'Zatím nevím', car:'Jaké auto', when:'Datum a místo', msg:'Poznámka',
+          next:'Dále →', ready:'Poptávka je připravena', hint:'Zbývá jeden krok: otevřete e-mail a klikněte na „Odeslat“.', gmail:'Otevřít v Gmailu', app:'Otevřít v poště', copy:'Zkopírovat text', copied:'Zkopírováno', fail:'Označte text a zkopírujte', to:'Komu', back:'← Upravit', close:'Zavřít' },
+    en: { title:'Send a request', name:'Your name', contact:'Phone, email or Instagram', pack:'Package', any:'Not sure yet', car:'Which car', when:'Date and place', msg:'Comment',
+          next:'Next →', ready:'Your request is ready', hint:'One step left: open the email and press “Send”.', gmail:'Open in Gmail', app:'Open in mail app', copy:'Copy text', copied:'Copied', fail:'Select the text and copy it', to:'To', back:'← Edit', close:'Close' }
+  };
+  var data = {}, lastFocus = null;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function head(title) {
+    box.textContent = '';
+    var T = TXT[C.lang], x = el('button', 'm-x', '×'); x.type = 'button'; x.setAttribute('aria-label', T.close); x.onclick = close;
+    var h = el('h3', null, title); h.id = 'mTitle'; box.append(x, h);
+  }
+  var SEND = {
+    ru: { send:'Отправить заявку', sending:'Отправляю…', ok:'Заявка отправлена', okText:'Спасибо! Я отвечу по контакту, который вы оставили.', err:'Не получилось отправить с сайта. Отправьте письмом.' },
+    cs: { send:'Odeslat poptávku', sending:'Odesílám…', ok:'Poptávka odeslána', okText:'Díky! Ozvu se na kontakt, který jste uvedli.', err:'Odeslání z webu se nepodařilo. Pošlete ji prosím e-mailem.' },
+    en: { send:'Send request', sending:'Sending…', ok:'Request sent', okText:'Thank you! I will reply to the contact you left.', err:'Could not send from the website. Please send it by email.' }
+  };
+  function compose() {
+    var T = TXT[C.lang];
+    return {
+      subject: C.mailSubject + ' ' + C.brand + (data.pack ? ': ' + data.pack : ''),
+      body: [[T.name, data.name], [T.contact, data.contact], [T.pack, data.pack || T.any], [T.car, data.car], [T.when, data.when], [T.msg, data.msg]]
+        .filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')
+    };
+  }
+  // отправка прямо с сайта; «отправлено» пишем только после подтверждения сервиса
+  function submit(btn) {
+    if (!C.web3formsKey) return showReady();
+    var S = SEND[C.lang], m = compose();
+    btn.disabled = true; btn.textContent = S.sending;
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: C.web3formsKey, subject: m.subject, from_name: C.brand, name: data.name, contact: data.contact, message: m.body, botcheck: false })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.success) throw new Error(j.message);
+      data = {}; head(S.ok); box.appendChild(el('p', null, S.okText));
+      var b = el('button', 'm-main', TXT[C.lang].close); b.type = 'button'; b.onclick = close; box.appendChild(b); b.focus();
+    }).catch(function () { showReady(S.err); });
+  }
+  function showForm() {
+    var T = TXT[C.lang]; head(T.title);
+    var f = el('form');
+    function field(key, label, type, required) {
+      var l = el('label', null, label + (required ? ' *' : '')), i;
+      if (type === 'select') {
+        i = el('select');
+        [['', T.any]].concat(C.pricing.cards.map(function (c) { return [c.name + ' (' + c.price + ')', c.name + ' — ' + c.price]; }))
+          .forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; i.appendChild(op); });
+      } else if (type === 'area') { i = el('textarea'); i.rows = 3; }
+      else { i = el('input'); i.type = 'text'; }
+      i.name = key; i.required = !!required; i.value = data[key] || ''; i.maxLength = 600;
+      i.addEventListener('input', function () { data[key] = i.value; });
+      l.appendChild(i); f.appendChild(l); return i;
+    }
+    var first = field('name', T.name, 'text', true);
+    field('contact', T.contact, 'text', true);
+    field('pack', T.pack, 'select');
+    field('car', T.car, 'text');
+    field('when', T.when, 'text');
+    field('msg', T.msg, 'area');
+    var b = el('button', 'm-main', C.web3formsKey ? SEND[C.lang].send : T.next); b.type = 'submit'; f.appendChild(b);
+    f.addEventListener('submit', function (e) { e.preventDefault(); if (!b.disabled) submit(b); });
+    box.appendChild(f); first.focus();
+  }
+  function showReady(problem) {
+    var T = TXT[C.lang]; head(T.ready);
+    var m_ = compose(), subject = m_.subject, body = m_.body;
+    if (problem) box.appendChild(el('p', null, problem));
+    box.appendChild(el('p', null, T.hint));
+    var pre = el('pre', null, T.to + ': ' + C.email + '\n\n' + body); box.appendChild(pre);
+    var g = el('a', 'm-main', T.gmail);
+    g.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(C.email) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    g.target = '_blank'; g.rel = 'noopener';
+    var m = el('a', 'm-alt', T.app);
+    m.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var c = el('button', 'm-alt', T.copy); c.type = 'button';
+    c.onclick = function () {
+      var no = function () { c.textContent = T.fail; };
+      try { navigator.clipboard.writeText(C.email + '\n' + subject + '\n\n' + body).then(function () { c.textContent = T.copied; }, no); } catch (e) { no(); }
+    };
+    var back = el('button', 'm-back', T.back); back.type = 'button'; back.onclick = showForm;
+    box.append(g, m, c, back); g.focus();
+  }
+  function open(pack) {
+    lastFocus = document.activeElement;
+    if (pack) data.pack = pack;
+    modal.hidden = false; showForm();
+  }
+  function close() { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  window.openForm = open;
+  modal.addEventListener('pointerdown', function (e) { if (e.target === modal) close(); });
+  // любая кнопка заявки на сайте открывает эту форму
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || modal.contains(a)) return;
+    e.preventDefault();
+    var href = decodeURIComponent(a.getAttribute('href'));
+    var card = C.pricing.cards.filter(function (c) { return href.indexOf(': ' + c.name + ' (') > -1; })[0];
+    open(card ? card.name + ' (' + card.price + ')' : '');
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') close();
+    e.stopPropagation();
+  }, true);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+if (window.__useGL) {
+  window.__glStarted = true;
+  main().catch(err => {
+    console.error(err);
+    document.body.classList.remove('gl', 'boot');
+  });
+}
+
+async function main () {
+  const CFG = window.CONFIG;
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const easeIn = t => t * t * t;
+  const easeOutBack = t => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+  const now = () => performance.now() / 1000;
+  const DEG = Math.PI / 180;
+
+  /* ---------- шрифт ---------- */
+  try {
+    await Promise.race([
+      Promise.all(['400', '500', '600'].map(w => document.fonts.load(`${w} 24px Inter`, 'АаЯяЁё Shipudden ČčŘřŽžĚěŠšŮů → ←'))),
+      new Promise(r => setTimeout(r, 3000))
+    ]);
+  } catch (e) {}
+
+  /* ---------- рендер ---------- */
+  const renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x050507, 1);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
+  const ENV = 0.42;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 10, 20000);
+  const key = new THREE.DirectionalLight(0xe4ecff, 1.7); key.position.set(-1, 1.15, 1.1); scene.add(key);
+  const warm = new THREE.DirectionalLight(0xffa45c, 0.3); warm.position.set(1, -0.6, 0.6); scene.add(warm);
+
+  const world = new THREE.Group(); scene.add(world);
+
+  /* ---------- фон: тихое радужное свечение (стекло его размывает) ---------- */
+  const bgMat = new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 0 }, uAsp: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `
+      uniform float uT; uniform float uAsp; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      // мягкое пятно света: x, y в долях экрана, rx, ry - размер
+      vec3 blob(vec2 uv, vec2 c, vec2 r, vec3 color, float k){
+        float fi = k * 1.7;
+        c += vec2(sin(uT * (0.16 + 0.021 * k) + fi) * 0.09, cos(uT * (0.13 + 0.017 * k) + fi * 1.4) * 0.11);
+        vec2 d = (uv - c) / r;
+        float pulse = 0.55 + 0.45 * sin(uT * (0.42 + 0.09 * k) + fi * 2.3);
+        return color * exp(-dot(d, d) * 1.5) * pulse;
+      }
+      void main(){
+        vec2 uv = (vUv - 0.5) * 1.25 + 0.5;   // 0..1 по видимой части экрана
+        vec3 col = vec3(0.0);
+        col += blob(uv, vec2(0.22, 0.74), vec2(0.40, 0.27), vec3(0.34, 0.010, 0.025), 1.0);  // красный
+        col += blob(uv, vec2(0.14, 0.42), vec2(0.36, 0.26), vec3(0.19, 0.012, 0.36), 2.0);  // фиолетовый
+        col += blob(uv, vec2(0.28, 0.14), vec2(0.40, 0.30), vec3(0.030, 0.018, 0.34), 3.0);  // синий
+        col += blob(uv, vec2(0.84, 0.54), vec2(0.33, 0.40), vec3(0.006, 0.29, 0.085), 4.0);  // зелёный
+        col += blob(uv, vec2(0.68, 0.28), vec2(0.36, 0.30), vec3(0.004, 0.11, 0.19), 5.0);   // бирюзовый
+        // всё свечение плавно появляется и гаснет (цикл около 9 секунд)
+        float breath = 0.08 + 0.92 * smoothstep(0.0, 1.0, 0.5 + 0.5 * sin(uT * 0.7 - 1.9));
+        col = col * breath * 0.055 + vec3(0.0016, 0.0016, 0.0022);   // 0.055 = яркость свечения
+        gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
+        gl_FragColor.rgb += (hash(gl_FragCoord.xy + fract(uT) * 91.7) - 0.5) * (2.0 / 255.0);
+      }`
+  });
+  const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgMat);
+  bg.renderOrder = -10; scene.add(bg);
+
+  document.body.classList.remove('boot');
+  document.body.classList.add('gl');
+
+  /* ---------- материал стекла ---------- */
+  const glowU = { uPtr: { value: new THREE.Vector3(0, 0, -1e5) }, uGlow: { value: 0 }, uR: { value: 300 } };
+  function glowInject (sh) {
+    sh.uniforms.uPtr = glowU.uPtr; sh.uniforms.uGlow = glowU.uGlow; sh.uniforms.uR = glowU.uR;
+    sh.vertexShader = 'varying vec3 vGW;\n' + sh.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n vGW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = 'uniform vec3 uPtr; uniform float uGlow; uniform float uR; varying vec3 vGW;\n' +
+      sh.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n { float gd = distance(vGW, uPtr) / uR; totalEmissiveRadiance += vec3(.42,.37,.62) * .035 * exp(-1.6 * gd * gd) * uGlow; }');
+  }
+  function glassMat (irid = 0.55, glow = true) {
+    const m = new THREE.MeshPhysicalMaterial({
+      color: 0xd4d4e0, metalness: 0, roughness: 0.72,
+      transmission: 1, thickness: 20, ior: 1.45,
+      clearcoat: 0.8, clearcoatRoughness: 0.1, specularIntensity: 0.3,
+      iridescence: irid, iridescenceIOR: 1.3, iridescenceThicknessRange: [250, 650],
+      envMap: envTex, envMapIntensity: ENV
+    });
+    if (glow) m.onBeforeCompile = glowInject;
+    return m;
+  }
+  function printMat (tex) {
+    return new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+  }
+
+  /* ---------- холсты с текстом ---------- */
+  const CDPR = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));
+  function makeCV (w, h) {
+    const c = document.createElement('canvas');
+    const dpr = Math.min(CDPR, 4096 / Math.max(w, h));
+    c.width = Math.max(2, Math.round(w * dpr)); c.height = Math.max(2, Math.round(h * dpr));
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    return { c, ctx: c.getContext('2d'), w, h, dpr, tex };
+  }
+  const mctx = document.createElement('canvas').getContext('2d');
+  const FF = 'Inter, system-ui, sans-serif';
+  function tw (text, size, weight = 400, ls = 0) {
+    mctx.font = `${weight} ${size}px ${FF}`;
+    if ('letterSpacing' in mctx) mctx.letterSpacing = '0px';
+    return mctx.measureText(text).width + ls * text.length;
+  }
+  function wrap (text, size, weight, maxW, ls = 0) {
+    const words = text.split(' '), lines = []; let cur = '';
+    for (const w of words) {
+      const t = cur ? cur + ' ' + w : w;
+      if (tw(t, size, weight, ls) > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function rr (ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function setFont (ctx, it) {
+    ctx.font = `${it.w || 400} ${it.size}px ${FF}`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (it.ls || 0) + 'px';
+  }
+  const photo = new Image();
+  function drawItem (ctx, it, st) {
+    const hov = it.id && st[it.id];
+    ctx.save();
+    switch (it.k) {
+      case 't': {
+        setFont(ctx, it); ctx.textAlign = it.align || 'left'; ctx.textBaseline = 'alphabetic';
+        if (it.grad) {
+          const g = ctx.createLinearGradient(0, it.y - it.size * 0.78, 0, it.y + it.size * 0.08);
+          g.addColorStop(0, it.grad[0]); g.addColorStop(1, it.grad[1]); ctx.fillStyle = g;
+        } else ctx.fillStyle = hov && it.hcol ? it.hcol : it.col;
+        ctx.fillText(it.text, it.x, it.y);
+        if (it.u && hov) {
+          const wd = tw(it.text, it.size, it.w, it.ls) - (it.ls || 0);
+          const x0 = it.align === 'right' ? it.x - wd : it.align === 'center' ? it.x - wd / 2 : it.x;
+          ctx.fillRect(x0, it.y + it.size * 0.2, wd, Math.max(1, it.size * 0.07));
+        }
+        break;
+      }
+      case 'pill': {
+        rr(ctx, it.x, it.y, it.wd, it.h, it.r);
+        const bg = hov && it.bgH ? it.bgH : it.bg;
+        if (bg) { ctx.fillStyle = bg; ctx.fill(); }
+        if (it.stroke && !(hov && it.bgH)) { ctx.strokeStyle = it.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+        setFont(ctx, it); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = hov && it.colH ? it.colH : it.col;
+        ctx.fillText(it.text, it.x + it.wd / 2 + (it.ls || 0) / 2, it.y + it.h / 2 + it.size * 0.36);
+        break;
+      }
+      case 'mark': {
+        const z = it.sz; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath();
+        ctx.moveTo(it.x, it.y); ctx.lineTo(it.x + z, it.y); ctx.lineTo(it.x + z, it.y + z * 0.62);
+        ctx.lineTo(it.x + z * 0.38, it.y + z); ctx.lineTo(it.x, it.y + z); ctx.closePath(); ctx.fill();
+        break;
+      }
+      case 'avatar': {
+        const r = it.sz / 2, cx = it.x + r, cy = it.y + r;
+        const ring = ctx.createLinearGradient(it.x, it.y + it.sz, it.x + it.sz, it.y);
+        ring.addColorStop(0, '#feda75'); ring.addColorStop(0.3, '#fa7e1e'); ring.addColorStop(0.6, '#d62976'); ring.addColorStop(1, '#962fbf');
+        ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+        ctx.fillStyle = '#0b0b0e'; ctx.beginPath(); ctx.arc(cx, cy, r * 0.88, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, r * 0.8, 0, 7); ctx.clip();
+        if (photo.complete && photo.naturalWidth) {
+          const iw = photo.naturalWidth, ih = photo.naturalHeight, side = iw * 0.46; // крупный план лица
+          ctx.drawImage(photo, iw * 0.495 - side / 2, ih * 0.30 - side / 2, side, side, cx - r * 0.8, cy - r * 0.8, r * 1.6, r * 1.6);
+        }
+        break;
+      }
+      case 'line': ctx.fillStyle = it.col; ctx.fillRect(it.x, it.y, it.wd, it.h || 1); break;
+      case 'dot': ctx.fillStyle = it.col; ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, 7); ctx.fill(); break;
+      case 'img': {
+        rr(ctx, it.x, it.y, it.wd, it.h, it.r); ctx.clip();
+        ctx.fillStyle = '#0d0d10'; ctx.fillRect(it.x, it.y, it.wd, it.h);
+        if (photo.complete && photo.naturalWidth) {
+          const iw = photo.naturalWidth, ih = photo.naturalHeight;
+          const sc = Math.max(it.wd / iw, it.h / ih), dw = iw * sc, dh = ih * sc;
+          ctx.drawImage(photo, it.x + (it.wd - dw) / 2, it.y + (it.h - dh) * 0.3, dw, dh);
+        }
+        const g = ctx.createLinearGradient(0, it.y + it.h * 0.55, 0, it.y + it.h);
+        g.addColorStop(0, 'rgba(5,5,7,0)'); g.addColorStop(1, 'rgba(5,5,7,.8)');
+        ctx.fillStyle = g; ctx.fillRect(it.x, it.y, it.wd, it.h);
+        const s = ctx.createLinearGradient(it.x, it.y, it.x + it.wd, it.y + it.h);
+        s.addColorStop(0, 'rgba(255,255,255,.09)'); s.addColorStop(0.32, 'rgba(255,255,255,0)');
+        ctx.fillStyle = s; ctx.fillRect(it.x, it.y, it.wd, it.h);
+        break;
+      }
+    }
+    ctx.restore();
+  }
+  function paint (P) {
+    const { ctx, c, dpr } = P.cv;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const it of P.items) drawItem(ctx, it, P.st);
+    P.cv.tex.needsUpdate = true;
+  }
+
+  /* ---------- действия кнопок ---------- */
+  function sendMail (subject) {
+    location.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject || CFG.mailSubject + ' ' + CFG.brand) +
+      '&body=' + encodeURIComponent(CFG.mailBody);
+  }
+  function linkTo (e, kind, subject) {
+    if (kind === 'insta') { e.href = CFG.instagram || 'https://instagram.com/'; e.target = '_blank'; e.rel = 'noopener'; }
+    else e.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(subject || CFG.mailSubject + ' ' + CFG.brand) + '&body=' + encodeURIComponent(CFG.mailBody);
+  }
+  function openInsta () { window.open(CFG.instagram || 'https://instagram.com/', '_blank', 'noopener'); }
+  const acts = { about: () => go('about'), pricing: () => go('pricing'), terms: () => go('terms'), hero: () => go('hero'), mail: sendMail, insta: openInsta };
+
+  function buildDom (el, items, st, repaint) {
+    el.textContent = '';
+    for (const it of items) {
+      let e = null;
+      if (it.k === 't') {
+        e = document.createElement(it.act ? 'a' : 'span'); e.textContent = it.text;
+        const s = e.style;
+        s.left = it.x + 'px'; s.top = (it.y - it.size * 0.865) + 'px';
+        s.fontSize = it.size + 'px'; s.fontWeight = it.w || 400; s.letterSpacing = (it.ls || 0) + 'px';
+        if (it.align === 'center') s.transform = 'translateX(-50%)';
+        else if (it.align === 'right') s.transform = 'translateX(-100%)';
+      } else if (it.k === 'pill' && it.act) {
+        e = document.createElement('a'); e.className = 'hit'; e.textContent = it.text;
+        const s = e.style;
+        s.left = it.x + 'px'; s.top = it.y + 'px'; s.width = it.wd + 'px'; s.height = it.h + 'px';
+        s.fontSize = it.size + 'px'; s.fontWeight = it.w || 500;
+      }
+      if (!e) continue;
+      if (it.act === 'mail' || it.act === 'insta') {
+        linkTo(e, it.act, it.arg);
+      } else if (it.act) {
+        e.href = '#'; e.setAttribute('role', 'button');
+        e.addEventListener('click', ev => { ev.preventDefault(); acts[it.act] && acts[it.act](it.arg); });
+      }
+      if (it.id) {
+        const on = v => () => { if (!!st[it.id] !== v) { st[it.id] = v; repaint(); } };
+        e.addEventListener('pointerenter', on(true)); e.addEventListener('pointerleave', on(false));
+        e.addEventListener('focus', on(true)); e.addEventListener('blur', on(false));
+      }
+      el.appendChild(e);
+    }
+  }
+
+  /* ---------- геометрия осколков ---------- */
+  function insetPoly (pts, d) {
+    const n = pts.length; let A = 0;
+    for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; A += a[0] * b[1] - b[0] * a[1]; }
+    const sg = A > 0 ? 1 : -1, ln = [];
+    for (let i = 0; i < n; i++) {
+      const a = pts[i], b = pts[(i + 1) % n];
+      let dx = b[0] - a[0], dy = b[1] - a[1]; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+      ln.push({ px: a[0] - dy * sg * d, py: a[1] + dx * sg * d, dx, dy });
+    }
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const l1 = ln[(i - 1 + n) % n], l2 = ln[i];
+      const cr = l1.dx * l2.dy - l1.dy * l2.dx;
+      if (Math.abs(cr) < 1e-5) { out.push([l2.px, l2.py]); continue; }
+      const t = ((l2.px - l1.px) * l2.dy - (l2.py - l1.py) * l2.dx) / cr;
+      out.push([l1.px + l1.dx * t, l1.py + l1.dy * t]);
+    }
+    return out;
+  }
+  function roundedShape (pts, r) {
+    const n = pts.length, sh = new THREE.Shape();
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]) || 1, lb = Math.hypot(b[0] - p[0], b[1] - p[1]) || 1;
+      const rr_ = Math.min(r, la * 0.45, lb * 0.45);
+      const p1 = [p[0] + (a[0] - p[0]) / la * rr_, p[1] + (a[1] - p[1]) / la * rr_];
+      const p2 = [p[0] + (b[0] - p[0]) / lb * rr_, p[1] + (b[1] - p[1]) / lb * rr_];
+      if (i === 0) sh.moveTo(p1[0], p1[1]); else sh.lineTo(p1[0], p1[1]);
+      sh.quadraticCurveTo(p[0], p[1], p2[0], p2[1]);
+    }
+    sh.closePath();
+    return sh;
+  }
+  function buildGeo (p, poly, uvMap, sg, inset) {
+    let cx = 0, cy = 0;
+    for (const q of poly) { cx += q[0]; cy += q[1]; }
+    cx /= poly.length; cy /= poly.length;
+    const rel = insetPoly(poly, inset).map(q => [q[0] - cx, q[1] - cy]);
+    let mx = 1, my = 1;
+    for (const q of rel) { mx = Math.max(mx, Math.abs(q[0])); my = Math.max(my, Math.abs(q[1])); }
+    const sh = roundedShape(rel, sg.r);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: sg.depth, bevelEnabled: true, bevelThickness: sg.bev,
+      bevelSize: sg.bev, bevelSegments: 3, curveSegments: 5, steps: 1 });
+    g.translate(0, 0, -(sg.depth + sg.bev));
+    const pg = new THREE.ShapeGeometry(sh, 5); pg.translate(0, 0, 0.5);
+    const pos = pg.attributes.position, uv = pg.attributes.uv;
+    for (let i = 0; i < pos.count; i++) { const m = uvMap(pos.getX(i) + cx, pos.getY(i) + cy); uv.setXY(i, m[0], m[1]); }
+    uv.needsUpdate = true;
+    p.glass.geometry.dispose(); p.print.geometry.dispose();
+    p.glass.geometry = g; p.print.geometry = pg;
+    p.home.set(cx, cy, 0); p.half = [mx, my];
+  }
+
+  class Piece {
+    constructor (root, mat, pmat, o = {}) {
+      this.pivot = new THREE.Group(); root.add(this.pivot);
+      this.glass = new THREE.Mesh(new THREE.BufferGeometry(), mat);
+      this.print = new THREE.Mesh(new THREE.BufferGeometry(), pmat);
+      this.print.renderOrder = 1;
+      this.glass.userData.piece = this;
+      this.pivot.add(this.glass, this.print);
+      this.mat = mat; this.home = new THREE.Vector3(); this.half = [1, 1];
+      this.sw = { x: 0, vx: 0, y: 0, vy: 0, z: 0, vz: 0 }; this.ph = Math.random() * 6.283; this.wasH = false; this.kick = false;
+      this.lift = o.lift || 40; this.tip = o.tip ?? 0.24; this.hv = 0; this.s = 1;
+      this.baseIrid = o.irid ?? 0.55; this.envBase = o.env ?? ENV; this.iridMax = o.iridMax ?? 1;
+      this.extraRx = 0; this.extraRy = 0; this.scale = 1;
+      this.fl = { mode: 'gone', t0: 0, dur: 0.72, v: new THREE.Vector3(), axis: new THREE.Vector3(1, 0, 0), ang: 0, G: 0 };
+    }
+    dispose () {
+      this.glass.geometry.dispose(); this.print.geometry.dispose();
+      this.mat.dispose(); this.print.material.dispose();
+      this.pivot.removeFromParent();
+      if (this.threads) for (const th of this.threads) { th.line.geometry.dispose(); th.line.material.dispose(); th.line.removeFromParent(); }
+    }
+  }
+
+  function setFlight (p) {
+    const dx = p.home.x, dy = p.home.y, l = Math.hypot(dx, dy);
+    let ux, uy;
+    if (l < 1) { const a = Math.random() * 6.283; ux = Math.cos(a); uy = Math.sin(a); } else { ux = dx / l; uy = dy / l; }
+    const sp = rand(650, 1050) * S;
+    p.fl.v.set(ux * sp + rand(-120, 120) * S, uy * sp - rand(80, 240) * S, rand(420, 800) * S);
+    p.fl.axis.set(rand(-1, 1), rand(-1, 1), rand(-0.4, 0.4)).normalize();
+    p.fl.ang = rand(2.0, 3.6) * (Math.random() < 0.5 ? -1 : 1);
+    p.fl.G = 1500 * S;
+  }
+
+  const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _e = new THREE.Euler();
+
+  /* ---------- физика: каждый осколок - жёсткая пластина на нитке ---------- */
+  const PHYS = {
+    damping: 0.065,   // затухание: меньше = дольше качается
+    breeze: 0.028,    // лёгкий «сквозняк» в покое
+    push: 1.0         // сила толчка мышкой
+  };
+  function swingStep (p, dt, t, hov, isH) {
+    const s = p.sw, k = Math.max(S, 0.5);
+    const R = p.half[1] + 60 * k;                       // расстояние от точки подвеса до центра
+    const w = clamp(Math.sqrt(2600 * k / R), 2.0, 4.8); // длинная нить - медленное качание
+    const far = R + p.half[1];
+    const lx = Math.min(0.13, 60 * k / far);            // вперёд-назад
+    const lz = Math.min(0.032, 11 * k / far);           // влево-вправо
+    const ly = Math.min(0.14, 52 * k / p.half[0]);      // кручение на нити
+    const heavy = Math.sqrt(clamp(p.half[0] * p.half[1] / (190 * 190 * k * k), 0.6, 2.6));
+    const J = PHYS.push * w / heavy;
+    if (isH) {
+      if (!p.wasH) { s.vx += lx * J * 0.7; s.vy += hov.dx * ly * J * 0.8; s.vz += hov.dx * lz * J * 0.5; }
+      const mx = clamp(hov.mx / 160, -1, 1), mv = Math.min(1, Math.hypot(hov.mx, hov.my) / 220);
+      s.vz += mx * lz * J * 0.5;
+      s.vy += mx * ly * J * 0.28;
+      s.vx += mv * lx * J * 0.16 * (hov.dy > 0.4 ? -1 : 1);
+      if (hov.tap) { s.vx += lx * J * 1.3; s.vy += hov.dx * ly * J * 1.2; }
+    }
+    p.wasH = isH;
+    if (p.kick) { p.kick = false; s.vx += rand(-0.7, 0.9) * lx * w; s.vy += rand(-0.7, 0.7) * ly * w; s.vz += rand(-0.6, 0.6) * lz * w; }
+    const wind = PHYS.breeze * w * w;
+    s.vx += Math.sin(t * w * 0.93 + p.ph) * lx * wind * dt;
+    s.vy += Math.sin(t * w * 0.71 + p.ph * 2.3) * ly * wind * dt;
+    s.vz += Math.sin(t * w * 1.06 + p.ph * 3.7) * lz * wind * dt;
+    const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (const [a, v, lim] of [['x', 'vx', lx], ['y', 'vy', ly], ['z', 'vz', lz]]) {
+      for (let i = 0; i < n; i++) {
+        s[v] += (-w * w * Math.sin(s[a]) - 2 * PHYS.damping * w * s[v]) * h;
+        s[a] += s[v] * h;
+        if (Math.abs(s[a]) > lim) { s[a] = Math.sign(s[a]) * lim; s[v] *= -0.35; } // нить натянулась
+      }
+    }
+    return R;
+  }
+  /* ---------- ниточки, на которых висят осколки ---------- */
+  function addThreads (p, root) {
+    p.threads = [-0.62, 0.62].map(side => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array([0.22, 0.22, 0.28, 0, 0, 0]), 3)); // вверху растворяется
+      const line = new THREE.Line(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+      line.frustumCulled = false; root.add(line);
+      return { line, side };
+    });
+  }
+  const _a = new THREE.Vector3();
+  function updThreads (p, s) {
+    if (!p.threads) return;
+    const len = p.threadLen || 150 * Math.max(S, 0.6);
+    for (const th of p.threads) {
+      const dx = th.side * p.half[0], pos = th.line.geometry.attributes.position;
+      _a.set(dx, p.half[1] - 3, -8).applyQuaternion(p.pivot.quaternion).add(p.pivot.position);
+      pos.setXYZ(0, _a.x, _a.y, _a.z);
+      pos.setXYZ(1, p.home.x + dx, p.home.y + p.half[1] + len, -8);
+      pos.needsUpdate = true;
+      th.line.material.opacity = Math.max(0, 1 - Math.abs(s) * 6);
+      th.line.visible = th.line.material.opacity > 0.01;
+    }
+  }
+  function updatePiece (p, t, dt, hov) {
+    const f = p.fl; let s;
+    if (f.mode === 'out') { const u = (t - f.t0) / f.dur; s = u <= 0 ? 0 : u >= 1 ? 1 : easeIn(u); if (u >= 1) f.mode = 'gone'; }
+    else if (f.mode === 'in') { const u = (t - f.t0) / f.dur; s = u <= 0 ? 1 : u >= 1 ? 0 : 1 - easeOutBack(u); if (u >= 1) { f.mode = 'home'; p.kick = true; } }
+    else s = f.mode === 'gone' ? 1 : 0;
+    p.s = s;
+    const isH = !!(hov && hov.piece === p && f.mode === 'home');
+    const R = swingStep(p, dt, t, hov, isH), w = p.sw;
+    p.hv += ((isH ? 1 : 0) - p.hv) * (1 - Math.exp(-dt * 6));
+    p.mat.iridescence = lerp(p.baseIrid, p.iridMax, p.hv);
+    p.mat.envMapIntensity = p.envBase * lerp(1, 1.35, p.hv);
+    const tau = 0.72 * s;
+    p.pivot.position.set(
+      p.home.x + f.v.x * tau + R * Math.sin(w.z),
+      p.home.y + f.v.y * tau - 0.5 * f.G * tau * tau + R * (2 - Math.cos(w.x) - Math.cos(w.z)),
+      p.home.z + f.v.z * tau - R * Math.sin(w.x));
+    _q.setFromAxisAngle(f.axis, f.ang * s);
+    _e.set(w.x + p.extraRx, w.y + p.extraRy, w.z); _q2.setFromEuler(_e);
+    p.pivot.quaternion.copy(_q).multiply(_q2);
+    p.pivot.scale.setScalar(p.scale);
+    p.pivot.visible = s < 0.995;
+    updThreads(p, s);
+  }
+
+  /* ---------- раскладка ---------- */
+  let W, H, S, portrait, SG;
+  const L = {};
+  function computeLayout () {
+    W = innerWidth; H = innerHeight; portrait = H > W * 1.05;
+    renderer.setSize(W, H);
+    camera.aspect = W / H;
+    camera.position.set(0, 0, (H / 2) / Math.tan(15 * DEG));
+    camera.updateProjectionMatrix();
+    const zb = -900, vh = 2 * (camera.position.z - zb) * Math.tan(15 * DEG) * 1.25;
+    bg.position.set(0, 0, zb); bg.scale.set(vh * W / H, vh, 1);
+    bgMat.uniforms.uAsp.value = W / H;
+    const phone = W < 640;
+    const mx = phone ? 16 : W * 0.055, my = phone ? 16 : H * 0.085;
+    const mt = Math.max(my, 58);                 // место под переключатель языка
+    L.bw = W - 2 * mx; L.bh = H - mt - my; L.off = (my - mt) / 2;
+    S = Math.max(L.bw / 1730, 0.4);
+    L.navH = Math.max(L.bh * 0.108, 50);
+    L.pTop = L.navH; L.ph = L.bh - L.navH;
+    SG = { gap: 7 * S, r: 20 * S, depth: 13 * S, bev: 2.6 * S };
+    glowU.uR.value = 300 * S;
+  }
+
+  const V = {
+    hero: { root: new THREE.Group(), pieces: [] },
+    pricing: { root: new THREE.Group(), pieces: [] },
+    about: { root: new THREE.Group(), pieces: [] },
+    terms: { root: new THREE.Group(), pieces: [] }
+  };
+  for (const k in V) world.add(V[k].root);
+
+  /* ---------- главный экран ---------- */
+  const heroRoot = V.hero.root;
+  const hero = { cv: null, items: [], st: {}, pmat: printMat(null) };
+  const navPiece = new Piece(heroRoot, glassMat(), hero.pmat, { tip: 0.06 });
+  const cells = [0, 1, 2, 3, 4].map(() => new Piece(heroRoot, glassMat(), hero.pmat));
+  V.hero.pieces.push(navPiece, ...cells);
+  addThreads(navPiece, heroRoot);
+  const heroLayer = $('#heroLayer');
+  const toRoot = (bx, by) => [bx - L.bw / 2, L.bh / 2 - by];
+  const heroUV = (x, y) => [(x + L.bw / 2) / L.bw, (y + L.bh / 2) / L.bh];
+
+  const BASE = { TL: [0, 0], TR: [1, 0], BR: [1, 1], BL: [0, 1], tAB: [0.22, 0], tBC: [0.515, 0], tCE: [0.84, 0],
+    bAD: [0.34, 1], bDE: [0.865, 1], J0: [0.385, 0.72], J1: [0.48, 0.62], J2: [0.716, 0.49] };
+  const CELLS = [
+    ['TL', 'tAB', 'J0', 'bAD', 'BL'],
+    ['tAB', 'tBC', 'J1', 'J0'],
+    ['tBC', 'tCE', 'J2', 'J1'],
+    ['J0', 'J1', 'J2', 'bDE', 'bAD'],
+    ['tCE', 'TR', 'BR', 'bDE', 'J2']
+  ];
+  const META = {};
+  for (const k in BASE) {
+    const kind = ['TL', 'TR', 'BR', 'BL'].includes(k) ? 'c' : k[0] === 'J' ? 'j' : 'e';
+    META[k] = { b: BASE[k], kind, px: rand(10, 20), py: rand(10, 20), ax: rand(0, 6.283), ay: rand(0, 6.283) };
+  }
+  const push = { u: 0.5, v: 0.5, tu: 0.5, tv: 0.5, amt: 0, ta: 0 };
+
+  function rebuildCells (t) {
+    const P = {};
+    for (const k in META) {
+      const m = META[k]; let u = m.b[0], v = m.b[1];
+      P[k] = [clamp(u, 0, 1), clamp(v, 0, 1)];
+    }
+    CELLS.forEach((keys, i) => {
+      const poly = keys.map(k => { let [u, v] = P[k]; if (portrait) [u, v] = [v, u]; return toRoot(u * L.bw, L.pTop + v * L.ph); });
+      buildGeo(cells[i], poly, heroUV, SG, SG.gap + SG.bev);
+    });
+  }
+
+  function heroItems () {
+    const it = [], s = S, { bw, navH, pTop, ph } = L, H_ = CFG.hero;
+    // навигация
+    const nx = Math.max(30 * s, 16), ncy = navH / 2;
+    const mk = clamp(navH * 0.64, 30, 54);
+    it.push({ k: 'avatar', x: nx, y: ncy - mk / 2, sz: mk });
+    const fb = Math.max(15 * s, 12.5);
+    it.push({ k: 't', text: CFG.brand, x: nx + mk + Math.max(12 * s, 8), y: ncy + fb * 0.36, size: fb, w: 600, ls: fb * 0.08, col: 'rgba(255,255,255,.92)' });
+    const fl = Math.max(14.5 * s, 12.5);
+    if (bw > 920) {
+      const gap = Math.max(38 * s, 24);
+      const ws = CFG.nav.map(n => tw(n.text, fl, 500));
+      let x = bw / 2 - (ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1)) / 2;
+      CFG.nav.forEach((n, i) => {
+        it.push({ k: 't', id: 'nav' + i, act: n.go, text: n.text, x, y: ncy + fl * 0.36, size: fl, w: 500, col: 'rgba(255,255,255,.6)', hcol: 'rgba(255,255,255,.98)' });
+        x += ws[i] + gap;
+      });
+    }
+    const nbh = clamp(navH * 0.5, 30, 42), navTxt = bw < 560 ? CFG.navRightShort : CFG.navRight, nbw = tw(navTxt, fl, 500) + Math.max(36 * s, 26);
+    it.push({ k: 'pill', id: 'navR', act: 'mail', text: navTxt, x: bw - nx - nbw, y: ncy - nbh / 2, wd: nbw, h: nbh, r: 6, size: fl, w: 500,
+      bg: 'rgba(255,255,255,.05)', stroke: 'rgba(255,255,255,.28)', bgH: '#36d67e', col: '#fff', colH: '#04130a' });
+
+    // панель
+    const padX = portrait ? Math.max(22, bw * 0.07) : bw * 0.055;
+    const eb = Math.max(11 * s, 9.5);
+    const ey = pTop + ph * (portrait ? 0.07 : 0.135);
+    it.push({ k: 't', text: H_.eyebrow, x: padX, y: ey, size: eb, w: 500, ls: eb * 0.2, col: 'rgba(255,255,255,.38)' });
+    const hs = portrait ? Math.min(bw * 0.16, ph * 0.09) : Math.min(bw * 0.078, ph * 0.2);
+    const l1 = ey + Math.max(24 * s, 14) + hs * 0.76;
+    H_.title.forEach((t, i) => it.push({ k: 't', text: t, x: padX - hs * 0.04, y: l1 + i * hs * 0.97, size: hs, w: 500, ls: -hs * 0.045, grad: ['#dcdce0', '#bdbdc3'] }));
+    const ss = Math.max(18 * s, 13.5);
+    const lines = wrap(H_.sub, ss, 400, portrait ? bw - 2 * padX : Math.max(bw * 0.36, ss * 26));
+    let y = l1 + (H_.title.length - 1) * hs * 0.97 + hs * 0.26 + ss * 1.6;
+    lines.forEach((t, i) => it.push({ k: 't', text: t, x: padX, y: y + i * ss * 1.5, size: ss, col: 'rgba(255,255,255,.55)' }));
+    y += (lines.length - 1) * ss * 1.5 + Math.max(30 * s, 20);
+    const bs = Math.max(14 * s, 12.5), bh = Math.max(40 * s, 34);
+    const pw = Math.max(116 * s, tw(H_.cta, bs, 500) + Math.max(40 * s, 28));
+    it.push({ k: 'pill', id: 'pill', act: 'mail', text: H_.cta, x: padX, y, wd: pw, h: bh, r: 6, size: bs, w: 500,
+      bg: 'rgba(236,236,240,.95)', bgH: '#36d67e', col: '#0b0b0d', colH: '#04130a' });
+    if (bw <= 920) { // на узком экране верхнего меню нет, поэтому разделы здесь
+      let mx_ = padX, my_ = y + bh + 36;
+      CFG.nav.forEach((n, i) => {
+        const wd = tw(n.text, bs, 500);
+        if (mx_ + wd > bw - padX && mx_ > padX) { mx_ = padX; my_ += bs * 2.2; }
+        it.push({ k: 't', id: 'm' + i, act: n.go, text: n.text, x: mx_, y: my_, size: bs, w: 500, col: 'rgba(255,255,255,.78)', hcol: '#fff', u: true });
+        mx_ += wd + 20;
+      });
+    }
+    // подвал
+    const fs = Math.max(11 * s, 9.5), fy = pTop + ph - Math.max(30 * s, 18);
+    it.push({ k: 't', text: H_.footL, x: padX, y: fy, size: fs, col: 'rgba(255,255,255,.34)' });
+    it.push({ k: 't', text: H_.footR, x: bw - padX, y: fy, size: fs, col: 'rgba(255,255,255,.34)', align: 'right' });
+    return it;
+  }
+
+  function buildHero () {
+    heroRoot.position.y = L.off;
+    if (hero.cv) hero.cv.tex.dispose();
+    hero.cv = makeCV(L.bw, L.bh);
+    hero.pmat.map = hero.cv.tex; hero.pmat.needsUpdate = true;
+    hero.items = heroItems(); paint(hero);
+    heroLayer.style.width = L.bw + 'px'; heroLayer.style.height = L.bh + 'px';
+    buildDom(heroLayer, hero.items, hero.st, () => paint(hero));
+    buildGeo(navPiece, [toRoot(0, 0), toRoot(L.bw, 0), toRoot(L.bw, L.navH), toRoot(0, L.navH)], heroUV, SG, SG.gap + SG.bev);
+    navPiece.lift = 32 * S;
+    cells.forEach(c => { c.lift = 50 * S; });
+    rebuildCells(now());
+  }
+
+  /* ---------- плашки (прайс, обо мне) ---------- */
+  const platesEl = $('#plates');
+  function makePlate (view, sx, sy, w, h, itemsFn, o = {}) {
+    const cx = sx - W / 2, cy = H / 2 - sy;
+    const cv = makeCV(w, h);
+    const p = new Piece(V[view].root, glassMat(0.55, true), printMat(cv.tex), { lift: (o.lift || 36) * S, tip: o.tip || 0.14 });
+    p.cv = cv; p.st = {}; p.rect = { cx, cy, w, h }; p.items = itemsFn(w, h); paint(p);
+    const j = () => rand(-1, 1) * Math.min(w, h) * 0.012;
+    const poly = [[cx - w / 2 + j(), cy + h / 2 + j()], [cx + w / 2 + j(), cy + h / 2 + j()], [cx + w / 2 + j(), cy - h / 2 + j()], [cx - w / 2 + j(), cy - h / 2 + j()]];
+    buildGeo(p, poly, (x, y) => [(x - (cx - w / 2)) / w, (y - (cy - h / 2)) / h], SG, SG.bev);
+    const el = document.createElement('div'); el.className = 'layer';
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    platesEl.appendChild(el);
+    buildDom(el, p.items, p.st, () => paint(p));
+    p.el = el; addThreads(p, V[view].root); p.threadLen = portrait ? 12 : 56;
+    p.fl.mode = view === currentView ? 'home' : 'gone';
+    V[view].pieces.push(p);
+    return p;
+  }
+  function clearView (name) {
+    for (const p of V[name].pieces) { p.dispose(); p.cv.tex.dispose(); p.el.remove(); }
+    V[name].pieces.length = 0;
+  }
+
+  const DIM = 'rgba(255,255,255,.42)';
+  function cardFull (c, w, h, f) {
+    const it = [], pad = 24 * f, hot = !!c.hot, inner = w - 2 * pad;
+    const ns = 30 * f; let y = pad + ns * 0.78;
+    it.push({ k: 't', text: c.name, x: pad, y, size: ns, w: 600, ls: -ns * 0.02, col: '#f2f2f5' });
+    if (hot) {
+      const label = CFG.pricing.badge, bs = 9 * f, bw = tw(label, bs, 600, bs * 0.14) + 16 * f;
+      it.push({ k: 'pill', text: label, x: w - pad - bw, y: pad + 2 * f, wd: bw, h: 21 * f, r: 10.5 * f, size: bs, w: 600, ls: bs * 0.14, bg: '#b9abff', col: '#120e24' });
+    }
+    const ds = 12.5 * f;
+    wrap(c.desc, ds, 400, inner).forEach((t, i) => { y += ds * (i ? 1.4 : 1.8); it.push({ k: 't', text: t, x: pad, y, size: ds, col: 'rgba(255,255,255,.52)' }); });
+    const ps = 42 * f; y += 12 * f + ps * 0.76;
+    it.push({ k: 't', text: c.price, x: pad - ps * 0.02, y, size: ps, w: 600, ls: -ps * 0.035, grad: ['#e8e8ec', '#b6b6be'] });
+    const us = 11.5 * f; it.push({ k: 't', text: c.unit, x: w - pad, y, size: us, align: 'right', col: DIM });
+    const priceFits = tw(c.price, ps, 600, -ps * 0.035) + tw(c.unit, us) + 8 * f < inner;
+    y += 14 * f; it.push({ k: 'line', x: pad, y, wd: inner, h: 1, col: 'rgba(255,255,255,.12)' });
+    const ls = 9 * f, vs = 13 * f;
+    for (const [label, value] of c.rows) {
+      y += 19 * f;
+      it.push({ k: 'dot', x: pad + 3 * f, y: y - ls * 0.35, r: 2.4 * f, col: hot ? '#36d67e' : '#b9abff' });
+      it.push({ k: 't', text: label.toUpperCase(), x: pad + 15 * f, y, size: ls, w: 500, ls: ls * 0.13, col: DIM });
+      wrap(value, vs, 500, inner - 15 * f).forEach((t, i) => { y += vs * (i ? 1.3 : 1.35); it.push({ k: 't', text: t, x: pad + 15 * f, y, size: vs, w: 500, col: 'rgba(255,255,255,.86)' }); });
+    }
+    const bh = 40 * f, by = h - pad * 0.85 - bh;
+    it.push({ k: 'pill', id: 'btn', act: 'mail', arg: CFG.request + ': ' + c.name + ' (' + c.price + ')', text: c.btn, x: pad, y: by, wd: inner, h: bh, r: 8 * f, size: 14 * f, w: 500,
+      bg: hot ? 'rgba(236,236,240,.95)' : 'rgba(255,255,255,.04)', stroke: hot ? null : 'rgba(255,255,255,.22)',
+      bgH: '#36d67e', col: hot ? '#0b0b0d' : '#fff', colH: '#04130a' });
+    return { it, ok: priceFits && y + 10 * f < by };
+  }
+  function fit (fn, f0, ...args) {
+    let f = f0, r;
+    for (let i = 0; i < 14; i++) { r = fn(...args, f); if (r.ok) break; f *= 0.95; }
+    return r.it;
+  }
+  function cardItems (c, w, h) { return fit(cardFull, Math.min(w / 320, h / 505), c, w, h); }
+
+  function extrasFull (w, h, f) {
+    const T = CFG.terms, it = [], pad = 28 * f, inner = w - 2 * pad; let ok = true;
+    const es = 11 * f; let y = pad + es;
+    it.push({ k: 't', text: T.extrasTitle, x: pad, y, size: es, w: 500, ls: es * 0.2, col: DIM });
+    y += 8 * f;
+    const rowH = Math.min((h - y - pad * 0.6) / T.extras.length, 70 * f);
+    const ns = 15 * f, ss = 11.5 * f, ps = 16 * f;
+    T.extras.forEach(([name, sub, price], i) => {
+      const mid = y + rowH / 2;
+      if (i) it.push({ k: 'line', x: pad, y, wd: inner, h: 1, col: 'rgba(255,255,255,.09)' });
+      const ny = sub ? mid - 2 * f : mid + ns * 0.35;
+      it.push({ k: 't', text: name, x: pad, y: ny, size: ns, w: 500, col: 'rgba(255,255,255,.9)' });
+      if (sub) it.push({ k: 't', text: sub, x: pad, y: ny + ss * 1.5, size: ss, col: DIM });
+      it.push({ k: 't', text: price, x: w - pad, y: mid + ps * 0.35, size: ps, w: 600, align: 'right', col: '#b9abff' });
+      if (Math.max(tw(name, ns, 500), tw(sub, ss)) + tw(price, ps, 600) + 14 * f > inner) ok = false;
+      y += rowH;
+    });
+    return { it, ok: ok && rowH > 36 * f };
+  }
+  function rulesFull (w, h, f) {
+    const T = CFG.terms, it = [], pad = 28 * f, inner = w - 2 * pad;
+    const es = 11 * f; let y = pad + es;
+    it.push({ k: 't', text: T.rulesTitle, x: pad, y, size: es, w: 500, ls: es * 0.2, col: DIM });
+    const ls = 9.5 * f, vs = 14.5 * f;
+    T.rules.forEach(([label, text], i) => {
+      y += (i ? 20 : 14) * f;
+      if (i) { it.push({ k: 'line', x: pad, y, wd: inner, h: 1, col: 'rgba(255,255,255,.09)' }); y += 6 * f; }
+      y += 18 * f;
+      it.push({ k: 'dot', x: pad + 3 * f, y: y - ls * 0.35, r: 2.6 * f, col: '#36d67e' });
+      it.push({ k: 't', text: label.toUpperCase(), x: pad + 16 * f, y, size: ls, w: 500, ls: ls * 0.14, col: DIM });
+      wrap(text, vs, 500, inner - 16 * f).forEach((t, j) => { y += vs * (j ? 1.45 : 1.6); it.push({ k: 't', text: t, x: pad + 16 * f, y, size: vs, w: 500, col: 'rgba(255,255,255,.84)' }); });
+    });
+    return { it, ok: y + pad * 0.7 < h };
+  }
+
+  const pHead = $('#pHead'), pNote = $('#pNote'), tabs = $('#tabs');
+  const [noteMail, noteIg, noteSwap] = pNote.querySelectorAll('a');
+  noteSwap.addEventListener('click', e => { e.preventDefault(); go(currentView === 'terms' ? 'pricing' : 'terms'); });
+  let priceTab = 1, headTop = { pricing: 0, terms: 0 }, noteTop = { pricing: 0, terms: 0 };
+  function headText (view) {
+    const D = view === 'terms' ? CFG.terms : CFG.pricing;
+    pHead.querySelector('h2').textContent = D.title;
+    pHead.querySelector('p').textContent = D.sub;
+    pHead.querySelector('p').style.display = portrait ? 'none' : '';
+    pNote.querySelector('span').textContent = CFG.mailLabel + ': ' + CFG.email;
+    noteSwap.textContent = view === 'terms' ? CFG.terms.toPricing : CFG.pricing.toTerms;
+    noteSwap.href = '#';
+    noteMail.textContent = CFG.pricing.noteLink; linkTo(noteMail, 'mail');
+    noteIg.textContent = CFG.pricing.instaLink; linkTo(noteIg, 'insta');
+    pHead.style.top = headTop[view] + 'px';
+    pNote.style.top = noteTop[view] + 'px';
+  }
+  function buildTabs () {
+    tabs.textContent = '';
+    CFG.pricing.cards.forEach((c, i) => {
+      const b = document.createElement('button');
+      b.textContent = c.name; b.setAttribute('aria-pressed', i === priceTab ? 'true' : 'false');
+      b.addEventListener('click', () => {
+        if (i === priceTab) return;
+        priceTab = i; buildPricing();
+        if (currentView === 'pricing') assemble('pricing', now());
+      });
+      tabs.appendChild(b);
+    });
+  }
+
+  function buildPricing () {
+    clearView('pricing');
+    const cards = CFG.pricing.cards, n = cards.length, gap = Math.max(24 * S, 14);
+    if (!portrait) {
+      const avail = Math.min(W * 0.84, 1240);
+      const ch = H * 0.66, cw = Math.min((avail - gap * (n - 1)) / n, ch * 0.8);
+      const cy = H * 0.6, total = n * cw + (n - 1) * gap, x0 = W / 2 - total / 2;
+      cards.forEach((c, i) => {
+        const p = makePlate('pricing', x0 + i * (cw + gap) + cw / 2, cy, cw, ch, (w, h) => cardItems(c, w, h), { tip: 0.1 });
+        p.threadLen = 22;
+      });
+      headTop.pricing = cy - ch / 2 - 24; noteTop.pricing = cy + ch / 2 + 14;
+    } else {
+      const top = 204, bottom = H - 78, cw = Math.min(W - 32, 460), ch = bottom - top;
+      const p = makePlate('pricing', W / 2, top + ch / 2, cw, ch, (w, h) => cardItems(cards[priceTab], w, h), { tip: 0.08 });
+      p.threadLen = 10;
+      headTop.pricing = 146; noteTop.pricing = bottom + 14;
+      buildTabs();
+    }
+  }
+  function buildTerms () {
+    clearView('terms');
+    const gap = Math.max(24 * S, 14);
+    const ex = (w, h) => fit(extrasFull, Math.min(w / 500, h / 480), w, h);
+    const ru = (w, h) => fit(rulesFull, Math.min(w / 420, h / (portrait ? 300 : 440)), w, h);
+    if (!portrait) {
+      const total = Math.min(W * 0.84, 1140), a = (total - gap) * 0.54, b = total - gap - a;
+      const ch = Math.min(H * 0.6, 640), cy = H * 0.59, x0 = W / 2 - total / 2;
+      makePlate('terms', x0 + a / 2, cy, a, ch, ex, { tip: 0.1 }).threadLen = 30;
+      makePlate('terms', x0 + a + gap + b / 2, cy, b, ch, ru, { tip: 0.1 }).threadLen = 30;
+      headTop.terms = cy - ch / 2 - 32; noteTop.terms = cy + ch / 2 + 18;
+    } else {
+      const top = 164, bottom = H - 78, cw = Math.min(W - 32, 520), a = (bottom - top - gap) * 0.55, b = bottom - top - gap - a;
+      makePlate('terms', W / 2, top + a / 2, cw, a, ex, { tip: 0.08 }).threadLen = 10;
+      makePlate('terms', W / 2, top + a + gap + b / 2, cw, b, ru, { tip: 0.08 }).threadLen = 10;
+      headTop.terms = 148; noteTop.terms = bottom + 14;
+    }
+  }
+
+  function aboutFull (w, h, f) {
+    const A = CFG.about, it = [], pad = 38 * f;
+    const es = 11 * f; let y = pad + es;
+    it.push({ k: 't', text: A.eyebrow, x: pad, y, size: es, w: 500, ls: es * 0.2, col: 'rgba(255,255,255,.38)' });
+    const ts = 44 * f; y += 20 * f + ts * 0.76;
+    A.title.forEach((t, i) => it.push({ k: 't', text: t, x: pad - ts * 0.03, y: y + i * ts * 0.98, size: ts, w: 500, ls: -ts * 0.04, grad: ['#dcdce0', '#bdbdc3'] }));
+    y += (A.title.length - 1) * ts * 0.98;
+    const ps = 15 * f, lines = wrap(A.text, ps, 400, w - 2 * pad);
+    y += ts * 0.3 + ps * 1.4;
+    lines.forEach((t, i) => it.push({ k: 't', text: t, x: pad, y: y + i * ps * 1.6, size: ps, col: 'rgba(255,255,255,.62)' }));
+    y += (lines.length - 1) * ps * 1.6 + 38 * f;
+    it.push({ k: 't', text: A.shootTitle, x: pad, y, size: es, w: 500, ls: es * 0.2, col: 'rgba(255,255,255,.38)' });
+    y += 14 * f;
+    const cs = 13 * f, chH = 30 * f; let cx = pad, cy = y;
+    for (const t of A.shoot) {
+      const cw = tw(t, cs, 500) + 26 * f;
+      if (cx + cw > w - pad && cx > pad) { cx = pad; cy += chH + 8 * f; }
+      it.push({ k: 'pill', text: t, x: cx, y: cy, wd: cw, h: chH, r: chH / 2, size: cs, w: 500, bg: 'rgba(255,255,255,.035)', stroke: 'rgba(255,255,255,.16)', col: 'rgba(255,255,255,.82)' });
+      cx += cw + 8 * f;
+    }
+    const bs = 14 * f, bh = 42 * f, by = h - pad - bh, bw = tw(A.cta, bs, 500) + 40 * f;
+    it.push({ k: 'pill', id: 'cta', act: 'mail', text: A.cta, x: pad, y: by, wd: bw, h: bh, r: 7 * f, size: bs, w: 500,
+      bg: 'rgba(236,236,240,.95)', bgH: '#36d67e', col: '#0b0b0d', colH: '#04130a' });
+    const iw = tw(A.insta, bs, 500) + 30 * f, ix = pad + bw + 10 * f;
+    it.push({ k: 'pill', id: 'ig', act: 'insta', text: A.insta, x: ix, y: by, wd: iw, h: bh, r: 7 * f, size: bs, w: 500,
+      bg: 'rgba(255,255,255,.04)', stroke: 'rgba(255,255,255,.24)', bgH: '#b9abff', col: '#fff', colH: '#120e24' });
+    const lx2 = ix + iw + 22 * f;
+    it.push({ k: 't', id: 'lnk', act: 'pricing', text: A.link, x: lx2, y: by + bh / 2 + bs * 0.36, size: bs, w: 500, col: 'rgba(255,255,255,.88)', hcol: '#fff', u: true });
+    return { it, ok: cy + chH + 22 * f < by && lx2 + tw(A.link, bs, 500) < w - pad };
+  }
+  function photoItems (w, h) {
+    const f = Math.min(w / 430, h / 570), m = 10 * f, cs = Math.max(10.5 * f, 9);
+    return [
+      { k: 'img', x: m, y: m, wd: w - 2 * m, h: h - 2 * m, r: 14 * f },
+      { k: 't', text: CFG.about.caption, x: m + 20 * f, y: h - m - 22 * f, size: cs, w: 500, ls: cs * 0.2, col: 'rgba(255,255,255,.85)' }
+    ];
+  }
+  function buildAbout () {
+    clearView('about');
+    const gap = Math.max(24 * S, 14);
+    if (!portrait) {
+      let ph = H * 0.6, pw = ph * 0.75, tw_ = Math.min(W * 0.36, 600);
+      const total = pw + gap + tw_;
+      if (total > W * 0.9) { const k = W * 0.9 / total; ph *= k; pw *= k; tw_ *= k; }
+      const x0 = W / 2 - (pw + gap + tw_) / 2, cy = H * 0.6;
+      makePlate('about', x0 + pw / 2, cy, pw, ph, photoItems, { tip: 0.12 });
+      makePlate('about', x0 + pw + gap + tw_ / 2, cy, tw_, ph, (w, h) => fit(aboutFull, Math.min(w / 520, h / 560), w, h), { tip: 0.1 });
+    } else {
+      const top = Math.max(H * 0.17, 150), pH = Math.min(H * 0.28, (W - 32) * 1.1), pW = pH * 0.75;
+      makePlate('about', W / 2, top + pH / 2, pW, pH, photoItems, { tip: 0.12 });
+      const t2 = top + pH + gap, tH = H - t2 - 16, tW = Math.min(W - 32, 560);
+      makePlate('about', W / 2, t2 + tH / 2, tW, tH, (w, h) => fit(aboutFull, Math.min(w / 520, h / 560), w, h), { tip: 0.08 });
+    }
+  }
+  photo.onload = () => { for (const p of V.about.pieces) if (p.items.some(i => i.k === 'img')) paint(p); paint(hero); };
+  if (window.PHOTO_SRC) photo.src = window.PHOTO_SRC;
+
+  /* ---------- осколок «← Назад» ---------- */
+  const sliverRoot = new THREE.Group(); scene.add(sliverRoot);
+  const sliver = {
+    p: new Piece(sliverRoot, glassMat(0.35, false), printMat(null), { tip: 0.14, irid: 0.35, iridMax: 0.8, env: ENV * 1.5 }),
+    cv: null, items: [], st: {}, mode: 'hidden', t0: 0, el: $('#backBtn')
+  };
+  sliver.p.fl.mode = 'home';
+  sliver.el.addEventListener('click', () => go('hero'));
+  sliver.el.addEventListener('pointerenter', () => { sliver.st.back = true; paint(sliver); });
+  sliver.el.addEventListener('pointerleave', () => { sliver.st.back = false; paint(sliver); });
+  function buildSliver () {
+    let pts, lx, ly;
+    // маленький осколок «Назад» в левом верхнем углу, чтобы не залезал на плашки
+    const sc = portrait ? 0.62 : clamp(W / 2100, 0.58, 0.78);
+    lx = 20 + 104 * sc; ly = 16 + 68 * sc;
+    pts = [[-103.7, 4.8], [47.5, -66.3], [97.9, 37.4], [-98, 19.2]].map(([a, b]) => [lx + a * sc, ly + b * sc]);
+    sliverRoot.position.set(lx - W / 2, H / 2 - ly, 0);
+    const k = Math.max(W / 1918, 0.5);
+    const loc = pts.map(([x, y]) => [x - lx, -(y - ly)]);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const [x, y] of loc) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const bw = x1 - x0, bh = y1 - y0;
+    if (sliver.cv) sliver.cv.tex.dispose();
+    sliver.cv = makeCV(bw, bh);
+    sliver.p.print.material.map = sliver.cv.tex; sliver.p.print.material.needsUpdate = true;
+    const fs = Math.max(0.0066 * W, 12);
+    sliver.items = [{ k: 't', id: 'back', text: CFG.back, x: -x0, y: y1 + fs * 0.36, size: fs, w: 500, align: 'center', col: '#ffffff', hcol: '#b9abff' }];
+    paint(sliver);
+    const bev = Math.max(2.6 * k, 2);
+    buildGeo(sliver.p, loc, (x, y) => [(x - x0) / bw, (y - y0) / bh], { r: Math.max(10 * k, 6), depth: Math.max(11 * k, 7), bev }, bev);
+    sliver.p.lift = 10 * k;
+    const bwid = tw(CFG.back, fs, 500) + 36;
+    Object.assign(sliver.el.style, { left: (lx - bwid / 2) + 'px', top: (ly - fs * 1.3) + 'px', width: bwid + 'px', height: (fs * 2.6) + 'px', fontSize: fs + 'px' });
+  }
+  function updSliver (t, dt, hov) {
+    let sc = 0;
+    if (sliver.mode === 'in') { const u = (t - sliver.t0) / 0.55; sc = u <= 0 ? 0 : u >= 1 ? 1 : easeOutBack(u); }
+    else if (sliver.mode === 'out') { const u = (t - sliver.t0) / 0.3; sc = u >= 1 ? 0 : u <= 0 ? 1 : 1 - easeIn(u); if (u >= 1) sliver.mode = 'hidden'; }
+    sliver.p.scale = Math.max(sc, 0.0001);
+    sliver.p.extraRx = 0.08;
+    sliver.p.extraRy = -0.16;
+    updatePiece(sliver.p, t, dt, hov);
+    sliver.p.pivot.visible = sc > 0.002;
+    sliver.el.classList.toggle('on', sliver.mode === 'in' && sc > 0.9);
+  }
+
+  /* ---------- переходы ---------- */
+  let currentView = 'hero', busy = 0;
+  function resetHover (name) {
+    const objs = name === 'hero' ? [hero] : V[name].pieces;
+    for (const o of objs) if (Object.values(o.st).some(Boolean)) { o.st = {}; paint(o); }
+    if (name === 'hero') buildDom(heroLayer, hero.items, hero.st, () => paint(hero));
+    else for (const p of V[name].pieces) buildDom(p.el, p.items, p.st, () => paint(p));
+  }
+  function shatter (name, t0) {
+    V[name].pieces.forEach((p, i) => { setFlight(p); p.fl.mode = 'out'; p.fl.t0 = t0 + i * 0.022; p.fl.dur = 0.72; });
+  }
+  function assemble (name, t0) {
+    V[name].pieces.forEach((p, i) => {
+      if (!p.fl.ang) setFlight(p);
+      p.fl.mode = 'in'; p.fl.t0 = t0 + i * 0.03; p.fl.dur = 0.72;
+    });
+  }
+  function setHead (view, delay = 0) {
+    if (view) headText(view);
+    const list = [[pHead, !!view], [pNote, !!view], [tabs, view === 'pricing' && portrait]];
+    for (const [el, on] of list) {
+      el.style.transitionDuration = on ? '.4s' : '.25s';
+      el.style.transitionDelay = on ? delay + 's' : '0s';
+      el.classList.toggle('on', on);
+    }
+  }
+  function go (to) {
+    const t = now();
+    if (to === currentView || t < busy) return;
+    const from = currentView; currentView = to; busy = t + 1.05;
+    resetHover(from);
+    shatter(from, t);
+    if (to === 'hero') {
+      sliver.mode = 'out'; sliver.t0 = t; sliver.st = {}; paint(sliver);
+      setHead(null);
+      assemble('hero', t + 0.12);
+    } else {
+      assemble(to, t + 0.28);
+      setHead(to === 'pricing' || to === 'terms' ? to : null, 0.28);
+      if (from === 'hero') { sliver.mode = 'in'; sliver.t0 = t + 0.3; }
+    }
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') go('hero'); });
+
+  /* ---------- указатель ---------- */
+  const ptr = { x: 0, y: 0, px: 0, py: 0, in: false, tap: false };
+  const setPtr = e => { if (!ptr.in) { ptr.px = e.clientX; ptr.py = e.clientY; } ptr.x = e.clientX; ptr.y = e.clientY; ptr.in = true; };
+  addEventListener('pointermove', setPtr, { passive: true });
+  addEventListener('pointerdown', e => { setPtr(e); ptr.tap = true; }, { passive: true });
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') ptr.in = false; });
+  addEventListener('mouseout', e => { if (!e.relatedTarget) ptr.in = false; });
+  addEventListener('blur', () => { ptr.in = false; });
+
+  /* ---------- гомография для DOM-слоя ---------- */
+  function adj (m) {
+    return [m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4],
+            m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5],
+            m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]];
+  }
+  function mm (a, b) {
+    const c = new Array(9);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let s = 0; for (let k = 0; k < 3; k++) s += a[3 * i + k] * b[3 * k + j]; c[3 * i + j] = s; }
+    return c;
+  }
+  function mv (m, v) { return [m[0] * v[0] + m[1] * v[1] + m[2] * v[2], m[3] * v[0] + m[4] * v[1] + m[5] * v[2], m[6] * v[0] + m[7] * v[1] + m[8] * v[2]]; }
+  function basis (p) {
+    const m = [p[0], p[2], p[4], p[1], p[3], p[5], 1, 1, 1];
+    const v = mv(adj(m), [p[6], p[7], 1]);
+    return mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]);
+  }
+  const _v = new THREE.Vector3();
+  function homog (obj, x0, y0, x1, y1, w, h) {
+    const dst = [];
+    for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) {
+      _v.set(x, y, 0); obj.localToWorld(_v); _v.project(camera);
+      dst.push((_v.x + 1) / 2 * W, (1 - _v.y) / 2 * H);
+    }
+    const t = mm(basis(dst), adj(basis([0, 0, w, 0, 0, h, w, h])));
+    for (let i = 0; i < 9; i++) t[i] /= t[8];
+    return `matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;
+  }
+  function setVis (el, v) { if (el._v !== v) { el._v = v; el.style.visibility = v ? 'visible' : 'hidden'; } }
+
+  /* ---------- сборка и ресайз ---------- */
+  function buildAll () {
+    computeLayout(); buildHero(); buildPricing(); buildTerms(); buildAbout(); buildSliver();
+    setHead(currentView === 'pricing' || currentView === 'terms' ? currentView : null);
+  }
+  window.rebuildGL = buildAll;
+  buildAll();
+  let rzT = 0;
+  addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(buildAll, 140); });
+
+  assemble('hero', now() + 0.2);
+  const startHash = location.hash.slice(1);
+  if (startHash === 'pricing' || startHash === 'about' || startHash === 'terms') setTimeout(() => go(startHash), 1300);
+
+  /* ---------- цикл ---------- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane();
+  const _n = new THREE.Vector3(), _o = new THREE.Vector3(), glowTarget = new THREE.Vector3(0, 0, -1e5);
+  let last = now(), lastBuild = 0;
+  const tilt = { x: 0, y: 0 };
+
+  function frame () {
+    requestAnimationFrame(frame);
+    const t = now(), dt = Math.min(t - last, 0.05); last = t;
+    bgMat.uniforms.uT.value = t;
+
+    // наклон всей плиты
+    const a = 1 - Math.exp(-dt / 0.3);
+    const tx = ptr.in ? ptr.x / W * 2 - 1 : 0, ty = ptr.in ? -(ptr.y / H * 2 - 1) : 0;
+    tilt.x += (tx - tilt.x) * a; tilt.y += (ty - tilt.y) * a;
+    world.rotation.set((-tilt.y * 5.5 + 0.8) * DEG, (tilt.x * 7 - 1.2) * DEG, 0);
+    scene.updateMatrixWorld();
+
+    // наведение
+    let hov = null;
+    push.ta = 0;
+    if (ptr.in) {
+      ndc.set(ptr.x / W * 2 - 1, -(ptr.y / H) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const list = [];
+      for (const p of V[currentView].pieces) if (p.fl.mode === 'home') {
+        p.pivot.position.copy(p.home); p.pivot.quaternion.identity(); p.pivot.updateMatrixWorld(true);
+        list.push(p.glass);
+      }
+      if (sliver.mode === 'in') list.push(sliver.p.glass);
+      const hit = ray.intersectObjects(list, false)[0];
+      plane.setFromNormalAndCoplanarPoint(_n.set(0, 0, 1).applyQuaternion(world.quaternion), _o.set(0, 0, 0));
+      const onPlane = ray.ray.intersectPlane(plane, _v);
+      if (onPlane) {
+        glowTarget.copy(_v);
+        if (currentView === 'hero') {
+          heroRoot.worldToLocal(_v);
+          const nu = (_v.x + L.bw / 2) / L.bw, nv = (L.bh / 2 - _v.y - L.pTop) / L.ph;
+          if (nu > -0.1 && nu < 1.1 && nv > -0.1 && nv < 1.1) {
+            push.ta = 1;
+            if (portrait) { push.tu = nv; push.tv = nu; } else { push.tu = nu; push.tv = nv; }
+          }
+        }
+      }
+      if (hit) {
+        const p = hit.object.userData.piece;
+        glowTarget.copy(hit.point);
+        _v.copy(hit.point); p.pivot.parent.worldToLocal(_v);
+        hov = { piece: p, mx: ptr.x - ptr.px, my: ptr.y - ptr.py, tap: ptr.tap, dx: clamp((_v.x - p.home.x) / p.half[0], -1, 1), dy: clamp((_v.y - p.home.y) / p.half[1], -1, 1) };
+      }
+    }
+    glowU.uPtr.value.copy(glowTarget);
+    glowU.uGlow.value += ((ptr.in ? 1 : 0) - glowU.uGlow.value) * (1 - Math.exp(-dt * 5));
+    const pa = 1 - Math.exp(-dt * 6);
+    push.u += (push.tu - push.u) * pa; push.v += (push.tv - push.v) * pa;
+    push.amt += (push.ta - push.amt) * (1 - Math.exp(-dt * 3));
+
+    // «дыхание» линий разреза
+
+    for (const name in V) for (const p of V[name].pieces) {
+      updatePiece(p, t, dt, hov);
+    }
+    updSliver(t, dt, hov);
+    ptr.px = ptr.x; ptr.py = ptr.y; ptr.tap = false;
+    scene.updateMatrixWorld();
+
+    // DOM-слои поверх стекла
+    const hv = currentView === 'hero' && V.hero.pieces.every(p => p.fl.mode === 'home');
+    setVis(heroLayer, hv);
+    if (hv) heroLayer.style.transform = homog(heroRoot, -L.bw / 2, L.bh / 2, L.bw / 2, -L.bh / 2, L.bw, L.bh);
+    for (const name of ['pricing', 'terms', 'about']) for (const p of V[name].pieces) {
+      const vis = currentView === name && p.fl.mode === 'home';
+      setVis(p.el, vis);
+      if (vis) {
+        const r = p.rect;
+        p.el.style.transform = homog(p.pivot, r.cx - r.w / 2 - p.home.x, r.cy + r.h / 2 - p.home.y, r.cx + r.w / 2 - p.home.x, r.cy - r.h / 2 - p.home.y, r.w, r.h);
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+  frame();
+}
+</script>
+</body>
+</html>
