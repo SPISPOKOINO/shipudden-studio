@@ -201,7 +201,7 @@ body:not(.gl) #static{padding-top:62px}
 .m-back,.m-x{background:none;border:0;color:rgba(255,255,255,.55);cursor:pointer;font:500 13px Inter,system-ui,sans-serif}
 .m-back{margin-top:14px}
 .m-x{position:absolute;top:16px;right:18px;font-size:26px;line-height:1}
-/* ---------- статичная версия (без WebGL / reduced motion) ---------- */
+/* ---------- статичная версия (если нет WebGL) ---------- */
 #static{max-width:1180px;margin:0 auto;padding:24px 18px 64px}
 body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:.14;filter:blur(90px);
   background:radial-gradient(30% 35% at 20% 30%,#ff5a7a,transparent 70%),radial-gradient(30% 35% at 75% 25%,#5a8cff,transparent 70%),
@@ -315,7 +315,23 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
   var gl = false;
   try { var cv = document.createElement('canvas'); gl = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
   var im = (window.HTMLScriptElement && HTMLScriptElement.supports) ? HTMLScriptElement.supports('importmap') : true;
-  window.__useGL = !reduce && gl && im;
+  window.__calm = !!reduce || /[?&]calm=1/.test(location.search); // уменьшение движения: то же стекло, но спокойное
+  window.__useGL = gl && im;
+  // подсказка с причиной: добавьте к адресу ?diag=1
+  if (/[?&]diag=1/.test(location.search)) {
+    var errs = [];
+    addEventListener('error', function (e) { errs.push(e.message || ('не загрузилось: ' + ((e.target && e.target.src) || 'скрипт 3D'))); }, true);
+    setTimeout(function () {
+      function yn(v) { return v ? 'да' : 'НЕТ'; }
+      var box = document.createElement('pre');
+      box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:12px;border-radius:12px;background:#000;border:1px solid #36d67e;color:#fff;font:12px/1.6 monospace;white-space:pre-wrap;word-break:break-word';
+      box.textContent = ['Стеклянный дизайн работает: ' + yn(document.body.classList.contains('gl')),
+        'Уменьшение движения: ' + (reduce ? 'включено' : 'выключено'), '3D-графика (WebGL): ' + yn(gl), 'Браузер подходит: ' + yn(im),
+        '3D-библиотека загрузилась: ' + yn(window.__glStarted), 'Ошибка: ' + (window.__glError || errs.join('; ') || 'нет'),
+        'Экран: ' + innerWidth + ' x ' + innerHeight, navigator.userAgent].join('\n');
+      document.body.appendChild(box);
+    }, 8000);
+  }
   if (!window.__useGL) document.body.classList.remove('boot');
   else setTimeout(function () { if (!window.__glStarted) document.body.classList.remove('boot'); }, 4500);
 })();
@@ -446,12 +462,14 @@ if (window.__useGL) {
   window.__glStarted = true;
   main().catch(err => {
     console.error(err);
+    window.__glError = String((err && err.message) || err);
     document.body.classList.remove('gl', 'boot');
   });
 }
 
 async function main () {
   const CFG = window.CONFIG;
+  const CALM = !!window.__calm;   // уменьшение движения: без качания, разлёта и мигания
   const $ = s => document.querySelector(s);
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -811,6 +829,7 @@ async function main () {
   function swingStep (p, dt, t, hov, isH) {
     const s = p.sw, k = Math.max(S, 0.5);
     const R = p.half[1] + 60 * k;                       // расстояние от точки подвеса до центра
+    if (CALM) { s.x = s.y = s.z = s.vx = s.vy = s.vz = 0; p.kick = false; return R; }
     const w = clamp(Math.sqrt(2600 * k / R), 2.0, 4.8); // длинная нить - медленное качание
     const far = R + p.half[1];
     const lx = Math.min(0.13, 60 * k / far);            // вперёд-назад
@@ -869,6 +888,7 @@ async function main () {
   }
   function updatePiece (p, t, dt, hov) {
     const f = p.fl; let s;
+    if (CALM) { if (f.mode === 'out') f.mode = 'gone'; else if (f.mode === 'in') f.mode = 'home'; }
     if (f.mode === 'out') { const u = (t - f.t0) / f.dur; s = u <= 0 ? 0 : u >= 1 ? 1 : easeIn(u); if (u >= 1) f.mode = 'gone'; }
     else if (f.mode === 'in') { const u = (t - f.t0) / f.dur; s = u <= 0 ? 1 : u >= 1 ? 0 : 1 - easeOutBack(u); if (u >= 1) { f.mode = 'home'; p.kick = true; } }
     else s = f.mode === 'gone' ? 1 : 0;
@@ -1309,6 +1329,7 @@ async function main () {
     let sc = 0;
     if (sliver.mode === 'in') { const u = (t - sliver.t0) / 0.55; sc = u <= 0 ? 0 : u >= 1 ? 1 : easeOutBack(u); }
     else if (sliver.mode === 'out') { const u = (t - sliver.t0) / 0.3; sc = u >= 1 ? 0 : u <= 0 ? 1 : 1 - easeIn(u); if (u >= 1) sliver.mode = 'hidden'; }
+    if (CALM) { if (sliver.mode === 'out') sliver.mode = 'hidden'; sc = sliver.mode === 'in' ? 1 : 0; }
     sliver.p.scale = Math.max(sc, 0.0001);
     sliver.p.extraRx = 0.08;
     sliver.p.extraRy = -0.16;
@@ -1346,7 +1367,7 @@ async function main () {
   function go (to) {
     const t = now();
     if (to === currentView || t < busy) return;
-    const from = currentView; currentView = to; busy = t + 1.05;
+    const from = currentView; currentView = to; busy = t + (CALM ? 0.15 : 1.05);
     resetHover(from);
     shatter(from, t);
     if (to === 'hero') {
@@ -1423,11 +1444,12 @@ async function main () {
   function frame () {
     requestAnimationFrame(frame);
     const t = now(), dt = Math.min(t - last, 0.05); last = t;
-    bgMat.uniforms.uT.value = t;
+    bgMat.uniforms.uT.value = CALM ? 3 : t;
 
     // наклон всей плиты
     const a = 1 - Math.exp(-dt / 0.3);
-    const tx = ptr.in ? ptr.x / W * 2 - 1 : 0, ty = ptr.in ? -(ptr.y / H * 2 - 1) : 0;
+    const follow = ptr.in && !CALM;
+    const tx = follow ? ptr.x / W * 2 - 1 : 0, ty = follow ? -(ptr.y / H * 2 - 1) : 0;
     tilt.x += (tx - tilt.x) * a; tilt.y += (ty - tilt.y) * a;
     world.rotation.set((-tilt.y * 5.5 + 0.8) * DEG, (tilt.x * 7 - 1.2) * DEG, 0);
     scene.updateMatrixWorld();
