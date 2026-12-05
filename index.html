@@ -25,14 +25,13 @@ window.CONFIG = {
     /* ---------------------------- РУССКИЙ ---------------------------- */
     ru: {
       nav: [ {text:'Обо мне',go:'about'}, {text:'Прайс',go:'pricing'}, {text:'Условия',go:'terms'}, {text:'Instagram',go:'insta'} ],
-      navRight: 'Отправить заявку', navRightShort: 'Заявка',
       hero: { eyebrow:'ВИДЕОГРАФ · ПРАГА', title:['Заказать','видео'],
         sub:'Снимаю Reels и кино-ролики про авто в Праге. Съёмка, монтаж, цвет и звук под ключ.',
-        cta:'Подать заявку', link:'Обо мне →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Авто · Reels · Прага' },
+        cta:'Подать заявку', link:'Обо мне →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026' },
       about: { eyebrow:'ОБО МНЕ', title:['Снимаю авто,','которые цепляют.'],
         text:'Я видеограф из Праги, автор SHIPUDDEN STUDIO. Снимаю Reels и кино-ролики про автомобили: сам снимаю, монтирую в Premiere Pro и After Effects, крашу в DaVinci.',
         shootTitle:'ЧТО Я СНИМАЮ', shoot:['Автомобили','Reels','Кино-ролики','Монтаж','Цветокоррекция'],
-        caption:'SHIPUDDEN STUDIO', cta:'Отправить заявку', insta:'Instagram ↗', link:'Прайс →' },
+        cta:'Отправить заявку' },
       pricing: { title:'Прайс', sub:'Пакеты на съёмку авто. Прага.', toTerms:'Условия →', noteLink:'Отправить заявку →', instaLink:'Instagram ↗', badge:'ПОПУЛЯРНО',
         cards: [
           { name:'Basic', desc:'Быстрый Reels для вашего авто', price:'2 500 Kč', unit:'за пакет', btn:'Выбрать', rows:[
@@ -54,14 +53,13 @@ window.CONFIG = {
     /* ---------------------------- ČEŠTINA ---------------------------- */
     cs: {
       nav: [ {text:'O mně',go:'about'}, {text:'Ceník',go:'pricing'}, {text:'Podmínky',go:'terms'}, {text:'Instagram',go:'insta'} ],
-      navRight: 'Odeslat poptávku', navRightShort: 'Poptávka',
       hero: { eyebrow:'VIDEOGRAF · PRAHA', title:['Objednat','video'],
         sub:'Točím Reels a filmová videa o autech v Praze. Natáčení, střih, barvy a zvuk na klíč.',
-        cta:'Podat poptávku', link:'O mně →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Auta · Reels · Praha' },
+        cta:'Podat poptávku', link:'O mně →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026' },
       about: { eyebrow:'O MNĚ', title:['Točím auta,','která zaujmou.'],
         text:'Jsem videograf z Prahy a autor SHIPUDDEN STUDIO. Točím Reels a filmová videa o autech: sám natáčím, stříhám v Premiere Pro a After Effects, barvím v DaVinci.',
         shootTitle:'CO TOČÍM', shoot:['Auta','Reels','Filmová videa','Střih','Barevné korekce'],
-        caption:'SHIPUDDEN STUDIO', cta:'Odeslat poptávku', insta:'Instagram ↗', link:'Ceník →' },
+        cta:'Odeslat poptávku' },
       pricing: { title:'Ceník', sub:'Balíčky na natáčení aut. Praha.', toTerms:'Podmínky →', noteLink:'Odeslat poptávku →', instaLink:'Instagram ↗', badge:'OBLÍBENÉ',
         cards: [
           { name:'Basic', desc:'Rychlý Reels pro vaše auto', price:'2 500 Kč', unit:'za balíček', btn:'Vybrat', rows:[
@@ -83,14 +81,13 @@ window.CONFIG = {
     /* ---------------------------- ENGLISH ---------------------------- */
     en: {
       nav: [ {text:'About',go:'about'}, {text:'Pricing',go:'pricing'}, {text:'Terms',go:'terms'}, {text:'Instagram',go:'insta'} ],
-      navRight: 'Send a request', navRightShort: 'Request',
       hero: { eyebrow:'VIDEOGRAPHER · PRAGUE', title:['Order a','video'],
         sub:'I shoot car Reels and cinematic videos in Prague. Filming, editing, color and sound, all in one.',
-        cta:'Send a request', link:'About →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026', footR:'Cars · Reels · Prague' },
+        cta:'Send a request', link:'About →', insta:'Instagram ↗', footL:'© Shipudden Studio, 2026' },
       about: { eyebrow:'ABOUT ME', title:['I shoot cars','that grab you.'],
         text:'I am a videographer from Prague and the author of SHIPUDDEN STUDIO. I make car Reels and cinematic videos: I film them, edit in Premiere Pro and After Effects, and grade in DaVinci.',
         shootTitle:'WHAT I SHOOT', shoot:['Cars','Reels','Cinematic videos','Editing','Color grading'],
-        caption:'SHIPUDDEN STUDIO', cta:'Send a request', insta:'Instagram ↗', link:'Pricing →' },
+        cta:'Send a request' },
       pricing: { title:'Pricing', sub:'Car video packages. Prague.', toTerms:'Terms →', noteLink:'Send a request →', instaLink:'Instagram ↗', badge:'POPULAR',
         cards: [
           { name:'Basic', desc:'A quick Reel for your car', price:'2 500 Kč', unit:'per package', btn:'Choose', rows:[
@@ -212,8 +209,8 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
   border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 30px 60px -30px #000}
 .s-nav{display:flex;align-items:center;gap:24px;padding:18px 24px}
 .s-brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.08em;font-size:14px}
-.s-brand i{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf);display:block;flex:none}
-.s-brand i img{width:100%;height:100%;border-radius:50%;border:2px solid #0b0b0e;object-fit:cover;object-position:50% 22%;display:block}
+.s-brand i{width:38px;height:38px;display:block;flex:none}
+.s-brand i img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block}
 .s-nav nav{display:flex;gap:28px;margin:0 auto}
 .s-nav a{color:rgba(255,255,255,.6);text-decoration:none;font-size:14px;font-weight:500}
 .s-nav a:hover{color:#fff}
@@ -277,14 +274,14 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
     var H = C.hero, A = C.about, P = C.pricing, T = C.terms, h = '';
     h += '<header class="g s-nav"><div class="s-brand">'+(window.PHOTO_SRC?'<i><img alt="" src="'+window.PHOTO_SRC+'"></i>':'')+esc(C.brand)+'</div><nav>';
     C.nav.forEach(function(n){h+='<a href="'+href(n.go)+'">'+esc(n.text)+'</a>';});
-    h += '</nav><a class="s-pill" href="'+mail()+'">'+esc(C.navRight)+'</a></header>';
+    h += '</nav></header>';
     h += '<section class="g s-hero"><div class="s-eb">'+esc(H.eyebrow)+'</div><h1>'+H.title.map(esc).join('<br>')+'</h1><p>'+esc(H.sub)+'</p>';
     h += '<div class="s-btns"><a class="s-pill" href="'+mail()+'">'+esc(H.cta)+'</a></div>';
-    h += '<div class="s-foot"><span>'+esc(H.footL)+'</span><span>'+esc(H.footR)+'</span></div></section>';
+    h += '<div class="s-foot"><span>'+esc(H.footL)+'</span></div></section>';
     h += '<div class="s-about" id="s-about"><div class="g s-ph">'+(window.PHOTO_SRC?'<img alt="" src="'+window.PHOTO_SRC+'">':'')+'</div>';
     h += '<div class="g s-at"><div class="s-eb">'+esc(A.eyebrow)+'</div><h2 style="margin-top:16px">'+A.title.map(esc).join('<br>')+'</h2><p>'+esc(A.text)+'</p>';
     h += '<div class="s-eb" style="margin-top:30px">'+esc(A.shootTitle)+'</div><div class="s-chips">'+A.shoot.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div>';
-    h += '<div class="s-btns"><a class="s-pill" href="'+mail()+'">'+esc(A.cta)+'</a><a class="s-link" href="'+IG+'">'+esc(A.insta)+'</a></div></div></div>';
+    h += '<div class="s-btns"><a class="s-pill" href="'+mail()+'">'+esc(A.cta)+'</a></div></div></div>';
     h += '<section class="g s-sec" id="s-pricing"><h2>'+esc(P.title)+'</h2><p class="s-sub">'+esc(P.sub)+'</p></section><div class="s-cards">';
     P.cards.forEach(function(c){
       h += '<div class="g s-card'+(c.hot?' hot':'')+'">'+(c.hot?'<span class="s-badge">'+esc(P.badge)+'</span>':'');
@@ -624,14 +621,10 @@ async function main () {
       }
       case 'avatar': {
         const r = it.sz / 2, cx = it.x + r, cy = it.y + r;
-        const ring = ctx.createLinearGradient(it.x, it.y + it.sz, it.x + it.sz, it.y);
-        ring.addColorStop(0, '#feda75'); ring.addColorStop(0.3, '#fa7e1e'); ring.addColorStop(0.6, '#d62976'); ring.addColorStop(1, '#962fbf');
-        ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
-        ctx.fillStyle = '#0b0b0e'; ctx.beginPath(); ctx.arc(cx, cy, r * 0.88, 0, 7); ctx.fill();
-        ctx.beginPath(); ctx.arc(cx, cy, r * 0.8, 0, 7); ctx.clip();
+        ctx.fillStyle = '#0b0b0e'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.clip();
         if (photo.complete && photo.naturalWidth) {
           const iw = photo.naturalWidth, ih = photo.naturalHeight, side = iw * 0.46; // крупный план лица
-          ctx.drawImage(photo, iw * 0.495 - side / 2, ih * 0.30 - side / 2, side, side, cx - r * 0.8, cy - r * 0.8, r * 1.6, r * 1.6);
+          ctx.drawImage(photo, iw * 0.495 - side / 2, ih * 0.30 - side / 2, side, side, cx - r, cy - r, r * 2, r * 2);
         }
         break;
       }
@@ -962,7 +955,7 @@ async function main () {
     const it = [], s = S, { bw, navH, pTop, ph } = L, H_ = CFG.hero;
     // навигация
     const nx = Math.max(30 * s, 16), ncy = navH / 2;
-    const mk = clamp(navH * 0.64, 30, 54);
+    const mk = clamp(navH * 0.58, 28, 48);
     it.push({ k: 'avatar', x: nx, y: ncy - mk / 2, sz: mk });
     const fb = Math.max(15 * s, 12.5);
     it.push({ k: 't', text: CFG.brand, x: nx + mk + Math.max(12 * s, 8), y: ncy + fb * 0.36, size: fb, w: 600, ls: fb * 0.08, col: 'rgba(255,255,255,.92)' });
@@ -976,9 +969,6 @@ async function main () {
         x += ws[i] + gap;
       });
     }
-    const nbh = clamp(navH * 0.5, 30, 42), navTxt = bw < 560 ? CFG.navRightShort : CFG.navRight, nbw = tw(navTxt, fl, 500) + Math.max(36 * s, 26);
-    it.push({ k: 'pill', id: 'navR', act: 'mail', text: navTxt, x: bw - nx - nbw, y: ncy - nbh / 2, wd: nbw, h: nbh, r: 6, size: fl, w: 500,
-      bg: 'rgba(255,255,255,.05)', stroke: 'rgba(255,255,255,.28)', bgH: '#36d67e', col: '#fff', colH: '#04130a' });
 
     // панель
     const padX = portrait ? Math.max(22, bw * 0.07) : bw * 0.055;
@@ -1009,7 +999,6 @@ async function main () {
     // подвал
     const fs = Math.max(11 * s, 9.5), fy = pTop + ph - Math.max(30 * s, 18);
     it.push({ k: 't', text: H_.footL, x: padX, y: fy, size: fs, col: 'rgba(255,255,255,.34)' });
-    it.push({ k: 't', text: H_.footR, x: bw - padX, y: fy, size: fs, col: 'rgba(255,255,255,.34)', align: 'right' });
     return it;
   }
 
@@ -1215,18 +1204,12 @@ async function main () {
     const bs = 14 * f, bh = 42 * f, by = h - pad - bh, bw = tw(A.cta, bs, 500) + 40 * f;
     it.push({ k: 'pill', id: 'cta', act: 'mail', text: A.cta, x: pad, y: by, wd: bw, h: bh, r: 7 * f, size: bs, w: 500,
       bg: 'rgba(236,236,240,.95)', bgH: '#36d67e', col: '#0b0b0d', colH: '#04130a' });
-    const iw = tw(A.insta, bs, 500) + 30 * f, ix = pad + bw + 10 * f;
-    it.push({ k: 'pill', id: 'ig', act: 'insta', text: A.insta, x: ix, y: by, wd: iw, h: bh, r: 7 * f, size: bs, w: 500,
-      bg: 'rgba(255,255,255,.04)', stroke: 'rgba(255,255,255,.24)', bgH: '#b9abff', col: '#fff', colH: '#120e24' });
-    const lx2 = ix + iw + 22 * f;
-    it.push({ k: 't', id: 'lnk', act: 'pricing', text: A.link, x: lx2, y: by + bh / 2 + bs * 0.36, size: bs, w: 500, col: 'rgba(255,255,255,.88)', hcol: '#fff', u: true });
-    return { it, ok: cy + chH + 22 * f < by && lx2 + tw(A.link, bs, 500) < w - pad };
+    return { it, ok: cy + chH + 22 * f < by };
   }
   function photoItems (w, h) {
-    const f = Math.min(w / 430, h / 570), m = 10 * f, cs = Math.max(10.5 * f, 9);
+    const f = Math.min(w / 430, h / 570), m = 10 * f;
     return [
-      { k: 'img', x: m, y: m, wd: w - 2 * m, h: h - 2 * m, r: 14 * f },
-      { k: 't', text: CFG.about.caption, x: m + 20 * f, y: h - m - 22 * f, size: cs, w: 500, ls: cs * 0.2, col: 'rgba(255,255,255,.85)' }
+      { k: 'img', x: m, y: m, wd: w - 2 * m, h: h - 2 * m, r: 14 * f }
     ];
   }
   function buildAbout () {
