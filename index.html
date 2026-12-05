@@ -359,9 +359,10 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
     if (!C.web3formsKey) return showReady();
     var S = SEND[C.lang], m = compose();
     btn.disabled = true; btn.textContent = S.sending;
+    var mail_ = /[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+/.exec(data.contact || ''); // если клиент оставил email, на письмо можно просто ответить
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: C.web3formsKey, subject: m.subject, from_name: C.brand, name: data.name, contact: data.contact, message: m.body, botcheck: false })
+      body: JSON.stringify({ access_key: C.web3formsKey, subject: m.subject, from_name: C.brand, name: data.name, contact: data.contact, email: mail_ ? mail_[0] : undefined, message: m.body, botcheck: false })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.success) throw new Error(j.message);
       data = {}; head(S.ok); box.appendChild(el('p', null, S.okText));
