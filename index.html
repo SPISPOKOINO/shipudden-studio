@@ -243,13 +243,12 @@ body:not(.gl)::before{content:'';position:fixed;inset:-15%;z-index:-1;pointer-ev
 .s-card .un{color:rgba(255,255,255,.5);font-size:13px;margin-top:6px}
 .s-card ul{list-style:none;margin:18px 0 26px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
 .s-card li{color:rgba(255,255,255,.74);font-size:14px;line-height:2}
-.s-card li:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#b9abff;margin-right:11px;vertical-align:middle}
-.s-card.hot li:before{background:#36d67e}
+.s-card li:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#36d67e;margin-right:11px;vertical-align:middle}
 .s-card .s-pill{display:block;text-align:center}
 .s-card:not(.hot) .s-pill{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
 .s-card:not(.hot) .s-pill:hover{background:rgba(255,255,255,.14)}
 .s-card:not(.hot) .s-pill:active{background:rgba(255,255,255,.08)}
-.s-badge{float:right;background:#b9abff;color:#120e24;font-size:10px;font-weight:600;letter-spacing:.14em;padding:4px 9px;border-radius:99px}
+.s-badge{float:right;background:#36d67e;color:#04130a;font-size:10px;font-weight:600;letter-spacing:.14em;padding:4px 9px;border-radius:99px}
 @media (max-width:720px){.s-about{grid-template-columns:1fr}.s-nav nav{display:none}.s-nav{justify-content:space-between}}
 </style>
 </head>
@@ -949,6 +948,8 @@ async function main () {
   }
   const push = { u: 0.5, v: 0.5, tu: 0.5, tv: 0.5, amt: 0, ta: 0 };
 
+  // на телефоне первая щель проходит ниже текста
+  const lowerGap = u => { const a = BASE.tAB[0], s = L.split || a; return u <= a ? u * s / a : s + (u - a) * (1 - s) / (1 - a); };
   function rebuildCells (t) {
     const P = {};
     for (const k in META) {
@@ -956,9 +957,33 @@ async function main () {
       P[k] = [clamp(u, 0, 1), clamp(v, 0, 1)];
     }
     CELLS.forEach((keys, i) => {
-      const poly = keys.map(k => { let [u, v] = P[k]; if (portrait) [u, v] = [v, u]; return toRoot(u * L.bw, L.pTop + v * L.ph); });
+      const poly = keys.map(k => { let [u, v] = P[k]; if (portrait) [u, v] = [v, lowerGap(u)]; return toRoot(u * L.bw, L.pTop + v * L.ph); });
       buildGeo(cells[i], poly, heroUV, SG, SG.gap + SG.bev);
     });
+  }
+
+  // щель у левого осколка: какую полосу по горизонтали она закрывает на этой высоте
+  function crackSpan (yTop, yBot) {
+    const a = BASE.tAB, b = BASE.J0, k = (b[0] - a[0]) * L.bw / ((b[1] - a[1]) * L.ph);
+    const xAt = y => (a[0] + (b[0] - a[0]) * clamp((y - L.pTop) / L.ph / b[1], 0, 1)) * L.bw;
+    const half = (SG.gap + SG.bev) * Math.hypot(1, k);
+    return [xAt(yTop) - half, xAt(yBot) + half];
+  }
+  // строка описания: слово, попавшее на щель, и всё после него сдвигаются правее
+  function subLine (it, text, x, y, size) {
+    const add = (s, sx, ls = 0) => it.push({ k: 't', text: s, x: sx, y, size, ls, col: 'rgba(255,255,255,.55)' });
+    if (portrait) return add(text, x);
+    const [from, to] = crackSpan(y - size * 0.8, y + size * 0.25), words = text.split(' ');
+    const start = j => x + (j ? tw(words.slice(0, j).join(' ') + ' ', size, 400) : 0);
+    const hit = words.findIndex((w, j) => start(j) < to && x + tw(words.slice(0, j + 1).join(' '), size, 400) > from);
+    if (hit < 0) return add(text, x);
+    if (hit) { // левую часть слегка растягиваем до щели, чтобы не было дыры
+      const head = words.slice(0, hit), extra = Math.max(0, from - size * 0.15 - x - tw(head.join(' '), size, 400));
+      const ls = extra * 0.5 / head.join(' ').length, ws = head.length > 1 ? extra * 0.5 / (head.length - 1) : 0;
+      let wx = x;
+      head.forEach(w => { add(w, wx, ls); wx += tw(w + ' ', size, 400, ls) + ws; });
+    }
+    add(words.slice(hit).join(' '), Math.max(start(hit), to + size * 0.3));
   }
 
   function heroItems () {
@@ -991,12 +1016,13 @@ async function main () {
     const ss = Math.max(18 * s, 13.5);
     const lines = wrap(H_.sub, ss, 400, portrait ? bw - 2 * padX : Math.max(bw * 0.36, ss * 26));
     let y = l1 + (H_.title.length - 1) * hs * 0.97 + hs * 0.26 + ss * 1.6;
-    lines.forEach((t, i) => it.push({ k: 't', text: t, x: padX, y: y + i * ss * 1.5, size: ss, col: 'rgba(255,255,255,.55)' }));
+    lines.forEach((t, i) => subLine(it, t, padX, y + i * ss * 1.5, ss));
     y += (lines.length - 1) * ss * 1.5 + Math.max(30 * s, 20);
     const bs = Math.max(14 * s, 12.5), bh = Math.max(40 * s, 34);
     const pw = Math.max(116 * s, tw(H_.cta, bs, 500) + Math.max(40 * s, 28));
     it.push({ k: 'pill', id: 'pill', act: 'mail', text: H_.cta, x: padX, y, wd: pw, h: bh, r: 6, size: bs, w: 500,
       bg: 'rgba(236,236,240,.95)', bgH: '#d8d8de', bgP: '#bcbcc4', col: '#0b0b0d' });
+    let low = y + bh; // нижний край текста и кнопок
     if (bw <= 920) { // на узком экране верхнего меню нет, поэтому разделы здесь
       let mx_ = padX, my_ = y + bh + 36;
       CFG.nav.forEach((n, i) => {
@@ -1005,7 +1031,9 @@ async function main () {
         it.push({ k: 't', id: 'm' + i, act: n.go, text: n.text, x: mx_, y: my_, size: bs, w: 500, col: 'rgba(255,255,255,.78)', hcol: '#fff', u: true });
         mx_ += wd + 20;
       });
+      low = my_;
     }
+    if (portrait) L.split = clamp((low + 30 - pTop) / ph, 0.4, 0.82);
     // подвал
     const fs = Math.max(11 * s, 9.5), fy = pTop + ph - Math.max(30 * s, 18);
     it.push({ k: 't', text: H_.footL, x: padX, y: fy, size: fs, col: 'rgba(255,255,255,.34)' });
@@ -1057,7 +1085,7 @@ async function main () {
     it.push({ k: 't', text: c.name, x: pad, y, size: ns, w: 600, ls: -ns * 0.02, col: '#f2f2f5' });
     if (hot) {
       const label = CFG.pricing.badge, bs = 9 * f, bw = tw(label, bs, 600, bs * 0.14) + 16 * f;
-      it.push({ k: 'pill', text: label, x: w - pad - bw, y: pad + 2 * f, wd: bw, h: 21 * f, r: 10.5 * f, size: bs, w: 600, ls: bs * 0.14, bg: '#b9abff', col: '#120e24' });
+      it.push({ k: 'pill', text: label, x: w - pad - bw, y: pad + 2 * f, wd: bw, h: 21 * f, r: 10.5 * f, size: bs, w: 600, ls: bs * 0.14, bg: '#36d67e', col: '#04130a' });
     }
     const ds = 12.5 * f;
     wrap(c.desc, ds, 400, inner).forEach((t, i) => { y += ds * (i ? 1.4 : 1.8); it.push({ k: 't', text: t, x: pad, y, size: ds, col: 'rgba(255,255,255,.52)' }); });
@@ -1069,7 +1097,7 @@ async function main () {
     const ls = 9 * f, vs = 13 * f;
     for (const [label, value] of c.rows) {
       y += 19 * f;
-      it.push({ k: 'dot', x: pad + 3 * f, y: y - ls * 0.35, r: 2.4 * f, col: hot ? '#36d67e' : '#b9abff' });
+      it.push({ k: 'dot', x: pad + 3 * f, y: y - ls * 0.35, r: 2.4 * f, col: '#36d67e' });
       it.push({ k: 't', text: label.toUpperCase(), x: pad + 15 * f, y, size: ls, w: 500, ls: ls * 0.13, col: DIM });
       wrap(value, vs, 500, inner - 15 * f).forEach((t, i) => { y += vs * (i ? 1.3 : 1.35); it.push({ k: 't', text: t, x: pad + 15 * f, y, size: vs, w: 500, col: 'rgba(255,255,255,.86)' }); });
     }
